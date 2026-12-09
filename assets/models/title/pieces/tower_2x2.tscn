@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_banner"]
+albedo_color = Color(0.9, 0.7, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+albedo_color = Color(0.55, 0.55, 0.58, 1)
+
+[node name="Tower2x2" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.9, 0, 0, 0, 4, 0, 0, 0, 1.9, 0, 2, 0)
+material_override = SubResource("Mat_stone")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.9, 0, 0, 0, 0.1, 0, 0, 0, 1.9, 0, 4.05, 0)
+material_override = SubResource("Mat_stone")
+mesh = SubResource("BoxMesh_box")
+
+[node name="ParapetFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 0.6, 0, 0, 0, 0.3, 0, 4.4, 0.8)
+material_override = SubResource("Mat_stone")
+mesh = SubResource("BoxMesh_box")
+
+[node name="ParapetBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 0.6, 0, 0, 0, 0.3, 0, 4.4, -0.8)
+material_override = SubResource("Mat_stone")
+mesh = SubResource("BoxMesh_box")
+
+[node name="ParapetLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3, 0, 0, 0, 0.6, 0, 0, 0, 1.3, -0.8, 4.4, 0)
+material_override = SubResource("Mat_stone")
+mesh = SubResource("BoxMesh_box")
+
+[node name="ParapetRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3, 0, 0, 0, 0.6, 0, 0, 0, 1.3, 0.8, 4.4, 0)
+material_override = SubResource("Mat_stone")
+mesh = SubResource("BoxMesh_box")
+
+[node name="PostNW" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4, 0, 0, 0, 1.1, 0, 0, 0, 0.4, -0.8, 4.65, -0.8)
+material_override = SubResource("Mat_stone")
+mesh = SubResource("BoxMesh_box")
+
+[node name="PostNE" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4, 0, 0, 0, 1.1, 0, 0, 0, 0.4, 0.8, 4.65, -0.8)
+material_override = SubResource("Mat_stone")
+mesh = SubResource("BoxMesh_box")
+
+[node name="PostSW" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4, 0, 0, 0, 1.1, 0, 0, 0, 0.4, -0.8, 4.65, 0.8)
+material_override = SubResource("Mat_stone")
+mesh = SubResource("BoxMesh_box")
+
+[node name="PostSE" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4, 0, 0, 0, 1.1, 0, 0, 0, 0.4, 0.8, 4.65, 0.8)
+material_override = SubResource("Mat_stone")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Banner" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8, 0, 0, 0, 1.6, 0, 0, 0, 0.06, 0, 2.5, 0.97)
+material_override = SubResource("Mat_banner")
+mesh = SubResource("BoxMesh_box")
+

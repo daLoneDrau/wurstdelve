@@ -1,0 +1,63 @@
+[gd_resource type="MeshLibrary" format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_grass"]
+albedo_color = Color(0.25, 0.45, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="Box_grass"]
+material = SubResource("Mat_grass")
+
+[sub_resource type="StandardMaterial3D" id="Mat_grass_alt"]
+albedo_color = Color(0.29, 0.5, 0.22, 1)
+
+[sub_resource type="BoxMesh" id="Box_grass_alt"]
+material = SubResource("Mat_grass_alt")
+
+[sub_resource type="StandardMaterial3D" id="Mat_cobble"]
+albedo_color = Color(0.42, 0.4, 0.43, 1)
+
+[sub_resource type="BoxMesh" id="Box_cobble"]
+material = SubResource("Mat_cobble")
+
+[sub_resource type="StandardMaterial3D" id="Mat_dirt"]
+albedo_color = Color(0.58, 0.48, 0.33, 1)
+
+[sub_resource type="BoxMesh" id="Box_dirt"]
+material = SubResource("Mat_dirt")
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+albedo_color = Color(0.55, 0.55, 0.58, 1)
+
+[sub_resource type="BoxMesh" id="Box_stone"]
+material = SubResource("Mat_stone")
+
+[resource]
+item/0/name = "grass"
+item/0/mesh = SubResource("Box_grass")
+item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/shapes = []
+item/0/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/navigation_layers = 1
+item/1/name = "grass_alt"
+item/1/mesh = SubResource("Box_grass_alt")
+item/1/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/1/shapes = []
+item/1/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/1/navigation_layers = 1
+item/2/name = "cobble"
+item/2/mesh = SubResource("Box_cobble")
+item/2/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/2/shapes = []
+item/2/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/2/navigation_layers = 1
+item/3/name = "dirt"
+item/3/mesh = SubResource("Box_dirt")
+item/3/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/3/shapes = []
+item/3/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/3/navigation_layers = 1
+item/4/name = "stone"
+item/4/mesh = SubResource("Box_stone")
+item/4/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/4/shapes = []
+item/4/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/4/navigation_layers = 1

@@ -1,7 +1,7 @@
 class_name TitleScene
 extends Scene
 
-## Title screen: a 3D background (a .glb shown in a full-screen SubViewport), the game
+## Title screen: a 3D background (a .glb or diorama shown in a SubViewport), the game
 ## logo, and a three-button menu. New Game leads to campaign selection. Load Game stays
 ## disabled until a saved campaign exists. Options opens as an overlay. There is no
 ## Quit: the game targets the web build, where quitting does nothing.
@@ -12,7 +12,9 @@ const CAMPAIGN_SELECT_PATH: String = "res://game/scenes/campaign_select/campaign
 const LOAD_DISABLED_TEXT: String = "LOAD GAME DISABLED: NO SAVED CAMPAIGN"
 const LOAD_ENABLED_TEXT: String = "LOAD GAME: CONTINUE A SAVED CAMPAIGN"
 
-## The background model (drop a .glb here in the inspector). Instanced under ModelAnchor.
+## The background model (drop a .glb or diorama .tscn here in the inspector). Instanced under
+## ModelAnchor. If it carries a Camera3D, the first one found frames the view (see
+## _use_diorama_camera), the same rule the Campaign Select cards use.
 @export var background_model: PackedScene
 ## Slow turntable spin of the background model, in degrees per second. 0 = still.
 @export var spin_degrees_per_second: float = 0.0
@@ -47,6 +49,7 @@ func _ready() -> void:
 		_model = background_model.instantiate() as Node3D
 		if _model != null:
 			_model_anchor.add_child(_model)
+			_use_diorama_camera(_model)
 	_logo.texture = logo
 	_logo_fallback.visible = logo == null
 	_tag_line_label.text = TaglineService_auto.next()
@@ -62,6 +65,20 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_model_anchor.rotate_y(deg_to_rad(spin_degrees_per_second) * delta)
+
+
+## A diorama frames itself: if the model carries a Camera3D, the first one found becomes the
+## view. It takes the stage camera's environment when it has none, so the background and light
+## match the scene.
+func _use_diorama_camera(model: Node) -> void:
+	var cameras: Array[Node] = model.find_children("*", "Camera3D", true, false)
+	if cameras.is_empty():
+		return
+	var camera: Camera3D = cameras[0] as Camera3D
+	var stage_camera: Camera3D = _model_stage.find_child("Camera3D", true, false) as Camera3D
+	if camera.environment == null and stage_camera != null:
+		camera.environment = stage_camera.environment
+	camera.make_current()
 
 
 func on_enter() -> void:

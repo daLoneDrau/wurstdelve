@@ -10,6 +10,7 @@
   ],
   "attributes": { "agi": 7, "con": 7, "mag": 8, "mrl": 7, "per": 8, "str": 6 },
   "luck": 4,
+  "model": "res://assets/models/adventurers/Mercenary Alchemist/mercenary_alchemist.glb",
   "gp": 8,
   "xp": 6,
   "skills": ["alchemy"],

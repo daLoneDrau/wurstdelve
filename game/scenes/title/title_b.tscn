@@ -1,0 +1,252 @@
+[gd_scene format=3 uid="uid://4l0udnbyyh00"]
+
+[ext_resource type="Script" uid="uid://cfy6rhtaxv1w0" path="res://game/scenes/title/title_hero_grid_scene.gd" id="1_title"]
+[ext_resource type="Script" uid="uid://h84m5msr5u8f" path="res://game/ui/arrow_button.gd" id="2_arrow"]
+
+[sub_resource type="Environment" id="Environment_stage"]
+background_mode = 1
+background_color = Color(0.03, 0.025, 0.04, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.65, 0.65, 0.7, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_border"]
+draw_center = false
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.42, 0.38, 0.48, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu"]
+bg_color = Color(0.03, 0.025, 0.04, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.84, 0.63, 0.16, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+content_margin_left = 28.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.01, 0.01, 0.02, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.63, 0.16, 1)
+
+[node name="Title" type="Node" unique_id=334833190]
+script = ExtResource("1_title")
+
+[node name="Control" type="Control" parent="." unique_id=24154141]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ModelStage" type="SubViewportContainer" parent="Control" unique_id=1707205616]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Control/ModelStage" unique_id=750459714]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(960, 540)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Control/ModelStage/SubViewport" unique_id=1957731810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+environment = SubResource("Environment_stage")
+projection = 1
+current = true
+size = 5.4
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Control/ModelStage/SubViewport" unique_id=2023099769]
+transform = Transform3D(0.906308, 0.271654, -0.323744, 0, 0.766044, 0.642788, 0.422618, -0.582563, 0.694272, 0, 0, 0)
+
+[node name="ModelAnchor" type="Node3D" parent="Control/ModelStage/SubViewport" unique_id=567077397]
+unique_name_in_owner = true
+
+[node name="HeroSlot1" type="Node3D" parent="Control/ModelStage/SubViewport/ModelAnchor" unique_id=1380156262]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -3.83, 0.05, 0)
+
+[node name="HeroSlot2" type="Node3D" parent="Control/ModelStage/SubViewport/ModelAnchor" unique_id=1259010655]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -2.16, 0.05, 0)
+
+[node name="HeroSlot3" type="Node3D" parent="Control/ModelStage/SubViewport/ModelAnchor" unique_id=267845332]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 2.17, 0.05, 0)
+
+[node name="HeroSlot4" type="Node3D" parent="Control/ModelStage/SubViewport/ModelAnchor" unique_id=824638730]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 3.75, 0.05, 0)
+
+[node name="HeroSlot5" type="Node3D" parent="Control/ModelStage/SubViewport/ModelAnchor" unique_id=987211182]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -3.83, -2.2, 0)
+
+[node name="HeroSlot6" type="Node3D" parent="Control/ModelStage/SubViewport/ModelAnchor" unique_id=135508994]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -2.16, -2.2, 0)
+
+[node name="HeroSlot7" type="Node3D" parent="Control/ModelStage/SubViewport/ModelAnchor" unique_id=2126734387]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 2.17, -2.2, 0)
+
+[node name="HeroSlot8" type="Node3D" parent="Control/ModelStage/SubViewport/ModelAnchor" unique_id=383407218]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 3.75, -2.2, 0)
+
+[node name="Border" type="Panel" parent="Control" unique_id=173244324]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_border")
+
+[node name="LogoSlot" type="Control" parent="Control" unique_id=1156796890]
+custom_minimum_size = Vector2(300, 190)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 34.0
+offset_right = 150.0
+offset_bottom = 224.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Logo" type="TextureRect" parent="Control/LogoSlot" unique_id=1947204322]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LogoFallback" type="Label" parent="Control/LogoSlot" unique_id=444954701]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.94, 0.75, 0.13, 1)
+theme_override_font_sizes/font_size = 32
+text = "DUNGEON DEGENERATES"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="MenuColumn" type="VBoxContainer" parent="Control" unique_id=1373667174]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -135.0
+offset_top = 240.0
+offset_right = 135.0
+offset_bottom = 400.0
+grow_horizontal = 2
+theme_override_constants/separation = 6
+
+[node name="MenuPanel" type="PanelContainer" parent="Control/MenuColumn" unique_id=1365582055]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu")
+
+[node name="Margin" type="MarginContainer" parent="Control/MenuColumn/MenuPanel" unique_id=1286519857]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Column" type="VBoxContainer" parent="Control/MenuColumn/MenuPanel/Margin" unique_id=1161688729]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NewGameButton" type="Button" parent="Control/MenuColumn/MenuPanel/Margin/Column" unique_id=1563722713]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0.45, 0.4, 0.35, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_button")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button")
+text = "NEW GAME"
+script = ExtResource("2_arrow")
+key_name = "Enter"
+
+[node name="LoadGameButton" type="Button" parent="Control/MenuColumn/MenuPanel/Margin/Column" unique_id=527528040]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0.45, 0.4, 0.35, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_button")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button")
+text = "LOAD GAME"
+script = ExtResource("2_arrow")
+key_name = "L"
+
+[node name="OptionsButton" type="Button" parent="Control/MenuColumn/MenuPanel/Margin/Column" unique_id=1851194941]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0.45, 0.4, 0.35, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_button")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button")
+text = "OPTIONS"
+script = ExtResource("2_arrow")
+key_name = "O"
+
+[node name="LoadStatusLabel" type="Label" parent="Control/MenuColumn" unique_id=1785146040]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TagLineLabel" type="Label" parent="Control" unique_id=1787362445]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -64.0
+offset_right = 150.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"TagLineLabel"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

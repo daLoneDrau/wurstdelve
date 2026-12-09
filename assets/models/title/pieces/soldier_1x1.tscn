@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_capsule"]
+radius = 0.25
+height = 1.8
+radial_segments = 8
+rings = 2
+
+[sub_resource type="SphereMesh" id="SphereMesh_sphere"]
+radius = 0.5
+height = 1.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="Mat_soldier"]
+albedo_color = Color(0.7, 0.15, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_steel"]
+albedo_color = Color(0.7, 0.7, 0.75, 1)
+
+[node name="Soldier1x1" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+material_override = SubResource("Mat_soldier")
+mesh = SubResource("CapsuleMesh_capsule")
+
+[node name="Helmet" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 1.75, 0)
+material_override = SubResource("Mat_steel")
+mesh = SubResource("SphereMesh_sphere")
+

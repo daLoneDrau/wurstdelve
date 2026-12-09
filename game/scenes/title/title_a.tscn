@@ -1,0 +1,238 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cvhsha8wx02cl" path="res://game/scenes/title/title_scene.gd" id="1_title"]
+[ext_resource type="Script" uid="uid://h84m5msr5u8f" path="res://game/ui/arrow_button.gd" id="2_arrow"]
+[ext_resource type="PackedScene" path="res://game/scenes/title/title_gate_environment.tscn" id="3_model"]
+
+[sub_resource type="Environment" id="Environment_stage"]
+background_mode = 1
+background_color = Color(0.07, 0.07, 0.11, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.7, 0.7, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0.03, 0.025, 0.04, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.84, 0.63, 0.16, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+content_margin_left = 28.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.42, 0.09, 0.09, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.63, 0.16, 1)
+
+[node name="Title" type="Node"]
+script = ExtResource("1_title")
+background_model = ExtResource("3_model")
+render_shrink = 2
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.025, 0.04, 1)
+
+[node name="Frame" type="MarginContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Layout" type="VBoxContainer" parent="Control/Frame"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="PanelContainer" parent="Control/Frame/Layout"]
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="HeaderRow" type="HBoxContainer" parent="Control/Frame/Layout/Header"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BannerLeft" type="ColorRect" parent="Control/Frame/Layout/Header/HeaderRow"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.42, 0.09, 0.09, 1)
+
+[node name="LogoSlot" type="Control" parent="Control/Frame/Layout/Header/HeaderRow"]
+custom_minimum_size = Vector2(336, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Logo" type="TextureRect" parent="Control/Frame/Layout/Header/HeaderRow/LogoSlot"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LogoFallback" type="Label" parent="Control/Frame/Layout/Header/HeaderRow/LogoSlot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.94, 0.75, 0.13, 1)
+theme_override_font_sizes/font_size = 32
+text = "DUNGEON DEGENERATES"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BannerRight" type="ColorRect" parent="Control/Frame/Layout/Header/HeaderRow"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.42, 0.09, 0.09, 1)
+
+[node name="Body" type="HBoxContainer" parent="Control/Frame/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="DioramaFrame" type="PanelContainer" parent="Control/Frame/Layout/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="ModelStage" type="SubViewportContainer" parent="Control/Frame/Layout/Body/DioramaFrame"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Control/Frame/Layout/Body/DioramaFrame/ModelStage"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(726, 406)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Control/Frame/Layout/Body/DioramaFrame/ModelStage/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.9986295, 0.05233596, 0, -0.05233596, 0.9986295, 0, 2, 7)
+environment = SubResource("Environment_stage")
+current = true
+fov = 40.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Control/Frame/Layout/Body/DioramaFrame/ModelStage/SubViewport"]
+transform = Transform3D(0.81915206, 0.4055798, -0.4055798, 0, 0.70710677, 0.70710677, 0.57357645, -0.579228, 0.579228, 0, 0, 0)
+
+[node name="ModelAnchor" type="Node3D" parent="Control/Frame/Layout/Body/DioramaFrame/ModelStage/SubViewport"]
+unique_name_in_owner = true
+
+[node name="SidePanel" type="PanelContainer" parent="Control/Frame/Layout/Body"]
+custom_minimum_size = Vector2(206, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="SideMargin" type="MarginContainer" parent="Control/Frame/Layout/Body/SidePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="SideColumn" type="VBoxContainer" parent="Control/Frame/Layout/Body/SidePanel/SideMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NewGameButton" type="Button" parent="Control/Frame/Layout/Body/SidePanel/SideMargin/SideColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0.45, 0.4, 0.35, 1)
+theme_override_styles/focus = SubResource("StyleBoxFlat_button")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button")
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "NEW GAME"
+script = ExtResource("2_arrow")
+key_name = "Enter"
+
+[node name="LoadGameButton" type="Button" parent="Control/Frame/Layout/Body/SidePanel/SideMargin/SideColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0.45, 0.4, 0.35, 1)
+theme_override_styles/focus = SubResource("StyleBoxFlat_button")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button")
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "LOAD GAME"
+script = ExtResource("2_arrow")
+key_name = "L"
+
+[node name="OptionsButton" type="Button" parent="Control/Frame/Layout/Body/SidePanel/SideMargin/SideColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0.45, 0.4, 0.35, 1)
+theme_override_styles/focus = SubResource("StyleBoxFlat_button")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button")
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "OPTIONS"
+script = ExtResource("2_arrow")
+key_name = "O"
+
+[node name="LoadStatusLabel" type="Label" parent="Control/Frame/Layout/Body/SidePanel/SideMargin/SideColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="Control/Frame/Layout/Body/SidePanel/SideMargin/SideColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="TagLineLabel" type="Label" parent="Control/Frame/Layout/Body/SidePanel/SideMargin/SideColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TagLineLabel"
+horizontal_alignment = 1
+autowrap_mode = 3

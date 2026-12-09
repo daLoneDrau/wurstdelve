@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_roof"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_door"]
+albedo_color = Color(0.2, 0.12, 0.08, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_plaster"]
+albedo_color = Color(0.76, 0.7, 0.58, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_roof"]
+albedo_color = Color(0.55, 0.2, 0.15, 1)
+
+[node name="House2x2" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.8, 0, 0, 0, 2.4, 0, 0, 0, 1.8, 0, 1.2, 0)
+material_override = SubResource("Mat_plaster")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.2, 0, 0, 0, 1.2, 0, 0, 0, 2.2, 0, 3, 0)
+material_override = SubResource("Mat_roof")
+mesh = SubResource("PrismMesh_roof")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.05, 0, 0.5, 0.91)
+material_override = SubResource("Mat_door")
+mesh = SubResource("BoxMesh_box")
+

@@ -10,6 +10,7 @@
   ],
   "attributes": { "agi": 8, "con": 7, "mag": 7, "mrl": 9, "per": 8, "str": 6 },
   "luck": 1,
+  "model": "res://assets/models/adventurers/Witch Smeller/witch_smeller.glb",
   "gp": 6,
   "xp": 2,
   "skills": ["intimidate"],

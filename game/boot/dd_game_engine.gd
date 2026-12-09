@@ -40,6 +40,8 @@ func load_resources() -> void:
 	print("DDGameEngine: loaded %d map space(s)" % map_space_count)
 	if map_space_count > 0:
 		map_service = MapService.new(dd_assets().get_map_document())
+	var environment_count: int = dd_assets().environments.load_all()
+	print("DDGameEngine: loaded %d environment layout(s)" % environment_count)
 	# after the map: a mission's start Location is checked against it
 	var mission_count: int = dd_assets().load_mission_records()
 	print("DDGameEngine: loaded %d mission record(s)" % mission_count)
@@ -51,7 +53,7 @@ func _setup_window() -> void:
 	# add_child(PaletteLayer.new())
 
 func _start_game() -> void:
-	register_scene("title", "res://game/scenes/title/title.tscn")
+	register_scene("title", "res://game/scenes/title/title_a.tscn")
 	register_scene("options", "res://game/scenes/options/options.tscn")
 	register_scene("campaign_select", "res://game/scenes/campaign_select/campaign_select.tscn")
 	register_scene("party_setup", "res://game/scenes/party_setup/party_setup.tscn")

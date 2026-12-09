@@ -1,0 +1,19 @@
+{
+	"id": "title",
+	"name": "Title and town kit (placeholder primitives)",
+	"cell_size": 1.0,
+	"tileset": "res://assets/models/title/tileset/title_tiles.tres",
+	"pieces": {
+		"house_3x3": { "scene": "res://assets/models/title/pieces/house_3x3.tscn", "footprint": [3, 3], "height": 4.2 },
+		"house_2x2": { "scene": "res://assets/models/title/pieces/house_2x2.tscn", "footprint": [2, 2], "height": 3.4 },
+		"tower_2x2": { "scene": "res://assets/models/title/pieces/tower_2x2.tscn", "footprint": [2, 2], "height": 5.2 },
+		"gate_3x2": { "scene": "res://assets/models/title/pieces/gate_3x2.tscn", "footprint": [3, 2], "height": 3 },
+		"tree_1x1": { "scene": "res://assets/models/title/pieces/tree_1x1.tscn", "footprint": [1, 1], "height": 2.6 },
+		"tree_2x2": { "scene": "res://assets/models/title/pieces/tree_2x2.tscn", "footprint": [2, 2], "height": 4.2 },
+		"rock_1x1": { "scene": "res://assets/models/title/pieces/rock_1x1.tscn", "footprint": [1, 1], "height": 0.5 },
+		"crate_1x1": { "scene": "res://assets/models/title/pieces/crate_1x1.tscn", "footprint": [1, 1], "height": 0.8 },
+		"stall_2x1": { "scene": "res://assets/models/title/pieces/stall_2x1.tscn", "footprint": [2, 1], "height": 1.8 },
+		"soldier_1x1": { "scene": "res://assets/models/title/pieces/soldier_1x1.tscn", "footprint": [1, 1], "height": 2 },
+		"hero_1x1": { "scene": "res://assets/models/title/pieces/hero_1x1.tscn", "footprint": [1, 1], "height": 2 }
+	}
+}

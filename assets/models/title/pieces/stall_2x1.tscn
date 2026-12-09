@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_roof"]
+albedo_color = Color(0.55, 0.2, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+albedo_color = Color(0.38, 0.26, 0.14, 1)
+
+[node name="Stall2x1" type="Node3D"]
+
+[node name="Counter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.8, 0, 0, 0, 0.8, 0, 0, 0, 0.6, 0, 0.4, 0.1)
+material_override = SubResource("Mat_wood")
+mesh = SubResource("BoxMesh_box")
+
+[node name="PostLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 1.7, 0, 0, 0, 0.1, -0.85, 0.85, -0.3)
+material_override = SubResource("Mat_wood")
+mesh = SubResource("BoxMesh_box")
+
+[node name="PostRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 1.7, 0, 0, 0, 0.1, 0.85, 0.85, -0.3)
+material_override = SubResource("Mat_wood")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Awning" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.9, 0, 0, 0, 0.1, 0, 0, 0, 1, 0, 1.7, 0)
+material_override = SubResource("Mat_roof")
+mesh = SubResource("BoxMesh_box")
+

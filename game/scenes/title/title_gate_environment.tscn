@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/environment/tile_environment.tscn" id="1_env"]
+[ext_resource type="PackedScene" path="res://assets/models/title/pieces/hero_1x1.tscn" id="2_hero"]
+
+[node name="TitleGateEnvironment" instance=ExtResource("1_env")]
+layout_id = "title_gate"
+anchor_marker = ExtResource("2_hero")

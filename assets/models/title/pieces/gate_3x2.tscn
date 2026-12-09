@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+albedo_color = Color(0.55, 0.55, 0.58, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+albedo_color = Color(0.38, 0.26, 0.14, 1)
+
+[node name="Gate3x2" type="Node3D"]
+
+[node name="Lintel" type="MeshInstance3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 2, 0, 2.3, 0)
+material_override = SubResource("Mat_stone")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Portcullis" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.8, 0, 0, 0, 1.8, 0, 0, 0, 0.12, 0, 0.9, 0.6)
+material_override = SubResource("Mat_wood")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Walk" type="MeshInstance3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 0.2, 0, 0, 0, 2, 0, 2.9, 0)
+material_override = SubResource("Mat_stone")
+mesh = SubResource("BoxMesh_box")
+

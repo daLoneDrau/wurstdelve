@@ -21,6 +21,9 @@ const MISSION_BLURB_MAX_CHARS: int = 400
 ## GP and XP can never exceed 21.
 const MAX_COUNTER: int = 21
 
+## The tile kits and environment layouts. Load them with `environments.load_all()`.
+var environments: EnvironmentRecords = EnvironmentRecords.new()
+
 ## adventurer id -> authored record (parsed JSON; numbers are floats, so convert with int())
 var _adventurer_records: Dictionary[String, Dictionary] = {}
 
@@ -755,6 +758,7 @@ func clear_all() -> void:
 	_item_records.clear()
 	_mission_records.clear()
 	_map_document = {}
+	environments.clear()
 
 
 func get_loaded_asset_counts() -> Dictionary:
@@ -762,6 +766,7 @@ func get_loaded_asset_counts() -> Dictionary:
 	counts["adventurer_records"] = _adventurer_records.size()
 	counts["item_records"] = _item_records.size()
 	counts["mission_records"] = _mission_records.size()
+	counts["environment_layouts"] = environments.layout_count()
 	counts["map_spaces"] = (
 		(_map_document["locations"] as Array).size() + (_map_document["connectors"] as Array).size()
 		if has_map_records() else 0
