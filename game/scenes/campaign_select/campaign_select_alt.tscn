@@ -1,0 +1,339 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/scenes/campaign_select/campaign_select_alt_scene.gd" id="script"]
+[ext_resource type="Script" path="res://game/ui/action_button.gd" id="action_button"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/Jersey15-Regular.ttf" id="font_title"]
+
+[sub_resource type="StyleBoxFlat" id="zone"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1373, 0.1373, 0.1529, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4784, 0.4784, 0.5098, 1)
+
+[sub_resource type="StyleBoxFlat" id="stage"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.0902, 0.0902, 0.1020, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4784, 0.4784, 0.5098, 1)
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2275, 0.2275, 0.2510, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4784, 0.4784, 0.5098, 1)
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2745, 0.2745, 0.3059, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8784, 0.7216, 0.2510, 1)
+
+[sub_resource type="StyleBoxFlat" id="selected"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.3529, 0.2275, 0.2431, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8784, 0.7216, 0.2510, 1)
+
+[sub_resource type="StyleBoxFlat" id="locked"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1608, 0.1608, 0.1765, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2745, 0.2745, 0.3059, 1)
+
+[sub_resource type="StyleBoxFlat" id="track"]
+content_margin_left = 6.0
+content_margin_top = 0.0
+content_margin_right = 6.0
+content_margin_bottom = 0.0
+bg_color = Color(0.0902, 0.0902, 0.1020, 1)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
+border_color = Color(0.0902, 0.0902, 0.1020, 1)
+
+[sub_resource type="StyleBoxFlat" id="grabber"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.4784, 0.4784, 0.5098, 1)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
+border_color = Color(0.4784, 0.4784, 0.5098, 1)
+
+[sub_resource type="StyleBoxLine" id="rule"]
+color = Color(0.2745, 0.2745, 0.3059, 1)
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="Theme" id="placeholder_theme"]
+Button/styles/normal = SubResource("normal")
+Button/styles/hover = SubResource("hover")
+Button/styles/pressed = SubResource("selected")
+Button/styles/hover_pressed = SubResource("selected")
+Button/styles/disabled = SubResource("locked")
+Button/styles/focus = SubResource("empty")
+Button/colors/font_color = Color(0.9412, 0.9412, 0.9412, 1)
+Button/colors/font_hover_color = Color(0.9412, 0.9412, 0.9412, 1)
+Button/colors/font_pressed_color = Color(0.9412, 0.9412, 0.9412, 1)
+Button/colors/font_hover_pressed_color = Color(0.9412, 0.9412, 0.9412, 1)
+Button/colors/font_focus_color = Color(0.9412, 0.9412, 0.9412, 1)
+Button/colors/font_disabled_color = Color(0.4314, 0.4314, 0.4627, 1)
+Label/colors/font_color = Color(0.8941, 0.8941, 0.9098, 1)
+PanelContainer/styles/panel = SubResource("zone")
+VScrollBar/styles/scroll = SubResource("track")
+VScrollBar/styles/scroll_focus = SubResource("track")
+VScrollBar/styles/grabber = SubResource("grabber")
+VScrollBar/styles/grabber_highlight = SubResource("grabber")
+VScrollBar/styles/grabber_pressed = SubResource("grabber")
+HSeparator/styles/separator = SubResource("rule")
+Heading/base_type = &"Label"
+Heading/font_sizes/font_size = 24
+Heading/fonts/font = ExtResource("font_title")
+
+[node name="CampaignSelectAlt" type="Node"]
+script = ExtResource("script")
+
+[node name="Screen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("placeholder_theme")
+
+[node name="Backdrop" type="ColorRect" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0667, 0.0667, 0.0784, 1)
+
+[node name="Layout" type="VBoxContainer" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+theme_override_constants/separation = 6
+
+[node name="TitleBar" type="PanelContainer" parent="Screen/Layout"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Screen/Layout/TitleBar"]
+layout_mode = 2
+text = "CHOOSE YOUR CAMPAIGN"
+theme_type_variation = &"Heading"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Columns" type="HBoxContainer" parent="Screen/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="ChoiceZone" type="PanelContainer" parent="Screen/Layout/Columns"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+
+[node name="ChoiceScroll" type="ScrollContainer" parent="Screen/Layout/Columns/ChoiceZone"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+
+[node name="ChoiceList" type="VBoxContainer" parent="Screen/Layout/Columns/ChoiceZone/ChoiceScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BriefingZone" type="PanelContainer" parent="Screen/Layout/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Briefing" type="VBoxContainer" parent="Screen/Layout/Columns/BriefingZone"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Screen/Layout/Columns/BriefingZone/Briefing"]
+layout_mode = 2
+text = "Mission name"
+theme_type_variation = &"Heading"
+unique_name_in_owner = true
+
+[node name="HeadingRule" type="HSeparator" parent="Screen/Layout/Columns/BriefingZone/Briefing"]
+layout_mode = 2
+
+[node name="BriefingScroll" type="ScrollContainer" parent="Screen/Layout/Columns/BriefingZone/Briefing"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+
+[node name="Body" type="VBoxContainer" parent="Screen/Layout/Columns/BriefingZone/Briefing/BriefingScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Summary" type="Label" parent="Screen/Layout/Columns/BriefingZone/Briefing/BriefingScroll/Body"]
+layout_mode = 2
+text = ""
+unique_name_in_owner = true
+autowrap_mode = 3
+
+[node name="Fields" type="VBoxContainer" parent="Screen/Layout/Columns/BriefingZone/Briefing/BriefingScroll/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Stages" type="VBoxContainer" parent="Screen/Layout/Columns"]
+custom_minimum_size = Vector2(326, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SceneStage" type="PanelContainer" parent="Screen/Layout/Columns/Stages"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("stage")
+
+[node name="View" type="SubViewportContainer" parent="Screen/Layout/Columns/Stages/SceneStage"]
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="Screen/Layout/Columns/Stages/SceneStage/View"]
+own_world_3d = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(322, 198)
+render_target_update_mode = 4
+
+[node name="SceneCamera" type="Camera3D" parent="Screen/Layout/Columns/Stages/SceneStage/View/Viewport"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 0, 1.8, 3)
+
+[node name="Light" type="DirectionalLight3D" parent="Screen/Layout/Columns/Stages/SceneStage/View/Viewport"]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 3, 0)
+
+[node name="SceneAnchor" type="Node3D" parent="Screen/Layout/Columns/Stages/SceneStage/View/Viewport"]
+unique_name_in_owner = true
+
+[node name="SceneCaption" type="Label" parent="Screen/Layout/Columns/Stages/SceneStage"]
+layout_mode = 2
+text = ""
+size_flags_vertical = 8
+horizontal_alignment = 1
+unique_name_in_owner = true
+
+[node name="MapStage" type="PanelContainer" parent="Screen/Layout/Columns/Stages"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("stage")
+
+[node name="View" type="SubViewportContainer" parent="Screen/Layout/Columns/Stages/MapStage"]
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="Screen/Layout/Columns/Stages/MapStage/View"]
+own_world_3d = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(322, 198)
+render_target_update_mode = 4
+
+[node name="MapCamera" type="Camera3D" parent="Screen/Layout/Columns/Stages/MapStage/View/Viewport"]
+transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 0, 1.8, 3)
+unique_name_in_owner = true
+
+[node name="Light" type="DirectionalLight3D" parent="Screen/Layout/Columns/Stages/MapStage/View/Viewport"]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 3, 0)
+
+[node name="MapAnchor" type="Node3D" parent="Screen/Layout/Columns/Stages/MapStage/View/Viewport"]
+unique_name_in_owner = true
+
+[node name="MapCaption" type="Label" parent="Screen/Layout/Columns/Stages/MapStage"]
+layout_mode = 2
+text = ""
+size_flags_vertical = 8
+horizontal_alignment = 1
+unique_name_in_owner = true
+
+[node name="ActionZone" type="PanelContainer" parent="Screen/Layout"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="Actions" type="HBoxContainer" parent="Screen/Layout/ActionZone"]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Screen/Layout/ActionZone/Actions"]
+unique_name_in_owner = true
+script = ExtResource("action_button")
+key_name = "Escape"
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "BACK"
+
+[node name="Spacer" type="Control" parent="Screen/Layout/ActionZone/Actions"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="BeginButton" type="Button" parent="Screen/Layout/ActionZone/Actions"]
+unique_name_in_owner = true
+script = ExtResource("action_button")
+key_name = "Enter"
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("selected")
+text = "BEGIN MISSION"

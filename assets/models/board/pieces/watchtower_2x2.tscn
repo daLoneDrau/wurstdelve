@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/map/pieces/watchtower_1x1.tscn" id="1_p"]
+
+[node name="watchtower_2x2" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_p")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)

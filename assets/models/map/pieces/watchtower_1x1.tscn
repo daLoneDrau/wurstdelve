@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="M0"]
+size = Vector3(0.4, 1.1, 0.4)
+
+[sub_resource type="BoxMesh" id="M1"]
+size = Vector3(0.58, 0.12, 0.58)
+
+[sub_resource type="BoxMesh" id="M2"]
+size = Vector3(0.12, 0.14, 0.12)
+
+[sub_resource type="BoxMesh" id="M3"]
+size = Vector3(0.03, 0.4, 0.03)
+
+[sub_resource type="BoxMesh" id="M4"]
+size = Vector3(0.18, 0.1, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="C0"]
+albedo_color = Color(0.6, 0.6, 0.64, 1)
+
+[sub_resource type="StandardMaterial3D" id="C1"]
+albedo_color = Color(0.72, 0.72, 0.75, 1)
+
+[sub_resource type="StandardMaterial3D" id="C2"]
+albedo_color = Color(0.3, 0.2, 0.11, 1)
+
+[sub_resource type="StandardMaterial3D" id="C3"]
+albedo_color = Color(0.75, 0.2, 0.18, 1)
+
+[node name="Watchtower1x1" type="Node3D"]
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+material_override = SubResource("C0")
+mesh = SubResource("M0")
+
+[node name="Deck" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, 0, 1.16, 0)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="Merlon1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, -0.24, 1.29, -0.24)
+material_override = SubResource("C1")
+mesh = SubResource("M2")
+
+[node name="Merlon2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, 0.24, 1.29, -0.24)
+material_override = SubResource("C1")
+mesh = SubResource("M2")
+
+[node name="Merlon3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, -0.24, 1.29, 0.24)
+material_override = SubResource("C1")
+mesh = SubResource("M2")
+
+[node name="Merlon4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, 0.24, 1.29, 0.24)
+material_override = SubResource("C1")
+mesh = SubResource("M2")
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+material_override = SubResource("C2")
+mesh = SubResource("M3")
+
+[node name="Flag" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, 0.1, 1.6, 0)
+material_override = SubResource("C3")
+mesh = SubResource("M4")

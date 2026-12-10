@@ -1,0 +1,27 @@
+[gd_resource type="MeshLibrary" format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_color = Color(0.09, 0.085, 0.12, 1)
+
+[sub_resource type="BoxMesh" id="Box_ground"]
+material = SubResource("Mat_ground")
+
+[sub_resource type="StandardMaterial3D" id="Mat_track"]
+albedo_color = Color(0.3, 0.29, 0.38, 1)
+
+[sub_resource type="BoxMesh" id="Box_track"]
+material = SubResource("Mat_track")
+
+[resource]
+item/0/name = "ground"
+item/0/mesh = SubResource("Box_ground")
+item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+item/0/shapes = []
+item/0/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/navigation_layers = 1
+item/1/name = "track"
+item/1/mesh = SubResource("Box_track")
+item/1/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/1/shapes = []
+item/1/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/1/navigation_layers = 1

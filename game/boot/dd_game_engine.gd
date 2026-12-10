@@ -55,7 +55,7 @@ func _setup_window() -> void:
 func _start_game() -> void:
 	register_scene("title", "res://game/scenes/title/title_a.tscn")
 	register_scene("options", "res://game/scenes/options/options.tscn")
-	register_scene("campaign_select", "res://game/scenes/campaign_select/campaign_select.tscn")
+	register_scene("campaign_select", "res://game/scenes/campaign_select/campaign_select_alt.tscn")
 	register_scene("party_setup", "res://game/scenes/party_setup/party_setup.tscn")
 	change_scene("title")
 

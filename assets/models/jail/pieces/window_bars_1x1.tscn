@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_0"]
+albedo_color = Color(0.03, 0.03, 0.04, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_1"]
+albedo_color = Color(0.2, 0.19, 0.22, 1)
+
+[node name="WindowBars1x1" type="Node3D"]
+
+[node name="Backing" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.02, 0, 0.5, -0.3)
+material_override = SubResource("Mat_0")
+mesh = SubResource("BoxMesh_box")
+
+[node name="RailTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.14, 0, 0, 0, 0.2, 0, 0.93, 0)
+material_override = SubResource("Mat_1")
+mesh = SubResource("BoxMesh_box")
+
+[node name="RailBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.14, 0, 0, 0, 0.2, 0, 0.07, 0)
+material_override = SubResource("Mat_1")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Bar1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.06, 0, 0, 0, 0.9, 0, 0, 0, 0.06, -0.33, 0.5, 0)
+material_override = SubResource("Mat_1")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Bar2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.06, 0, 0, 0, 0.9, 0, 0, 0, 0.06, -0.11, 0.5, 0)
+material_override = SubResource("Mat_1")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Bar3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.06, 0, 0, 0, 0.9, 0, 0, 0, 0.06, 0.11, 0.5, 0)
+material_override = SubResource("Mat_1")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Bar4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.06, 0, 0, 0, 0.9, 0, 0, 0, 0.06, 0.33, 0.5, 0)
+material_override = SubResource("Mat_1")
+mesh = SubResource("BoxMesh_box")

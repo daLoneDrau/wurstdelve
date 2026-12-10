@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="M0"]
+size = Vector3(0.5, 0.8, 0.5)
+
+[sub_resource type="CylinderMesh" id="M1"]
+top_radius = 0
+bottom_radius = 0.2
+height = 0.5
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="M2"]
+top_radius = 0.11
+bottom_radius = 0.11
+height = 0.9
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="M3"]
+top_radius = 0
+bottom_radius = 0.15
+height = 0.3
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="M4"]
+size = Vector3(0.16, 0.3, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="C0"]
+albedo_color = Color(0.45, 0.25, 0.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="C1"]
+albedo_color = Color(0.55, 0.23, 0.17, 1)
+
+[sub_resource type="StandardMaterial3D" id="C2"]
+albedo_color = Color(0.35, 0.32, 0.4, 1)
+
+[sub_resource type="StandardMaterial3D" id="C3"]
+albedo_color = Color(0.06, 0.05, 0.08, 1)
+
+[node name="Castle1x1" type="Node3D"]
+
+[node name="Keep" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 0.8, 0)
+material_override = SubResource("C0")
+mesh = SubResource("M0")
+
+[node name="Spire" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 2.1, 0)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="Tower1" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, -0.66, 0.9, -0.66)
+material_override = SubResource("C2")
+mesh = SubResource("M2")
+
+[node name="Roof1" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, -0.66, 2.1, -0.66)
+material_override = SubResource("C1")
+mesh = SubResource("M3")
+
+[node name="Tower2" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.66, 0.9, -0.66)
+material_override = SubResource("C2")
+mesh = SubResource("M2")
+
+[node name="Roof2" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.66, 2.1, -0.66)
+material_override = SubResource("C1")
+mesh = SubResource("M3")
+
+[node name="Tower3" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, -0.66, 0.9, 0.66)
+material_override = SubResource("C2")
+mesh = SubResource("M2")
+
+[node name="Roof3" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, -0.66, 2.1, 0.66)
+material_override = SubResource("C1")
+mesh = SubResource("M3")
+
+[node name="Tower4" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.66, 0.9, 0.66)
+material_override = SubResource("C2")
+mesh = SubResource("M2")
+
+[node name="Roof4" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.66, 2.1, 0.66)
+material_override = SubResource("C1")
+mesh = SubResource("M3")
+
+[node name="Gate" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 0.3, 0.52)
+material_override = SubResource("C3")
+mesh = SubResource("M4")

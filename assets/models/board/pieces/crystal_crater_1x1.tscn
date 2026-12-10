@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[sub_resource type="CylinderMesh" id="M0"]
+top_radius = 0.42
+bottom_radius = 0.42
+height = 0.06
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="M1"]
+top_radius = 0
+bottom_radius = 0.09
+height = 0.7
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="M2"]
+top_radius = 0
+bottom_radius = 0.09
+height = 0.45
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="M3"]
+top_radius = 0
+bottom_radius = 0.09
+height = 0.5
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="M4"]
+top_radius = 0
+bottom_radius = 0.09
+height = 0.4
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="M5"]
+top_radius = 0
+bottom_radius = 0.09
+height = 0.55
+radial_segments = 5
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="C0"]
+albedo_color = Color(0.35, 0.15, 0.4, 1)
+
+[sub_resource type="StandardMaterial3D" id="C1"]
+albedo_color = Color(0.95, 0.4, 0.8, 1)
+
+[node name="CrystalCrater1x1" type="Node3D"]
+
+[node name="Crater" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 0.06, 0)
+material_override = SubResource("C0")
+mesh = SubResource("M0")
+
+[node name="Crystal1" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 0.8, 0)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="Crystal2" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, -0.4, 0.55, 0.24)
+material_override = SubResource("C1")
+mesh = SubResource("M2")
+
+[node name="Crystal3" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.44, 0.6, 0.2)
+material_override = SubResource("C1")
+mesh = SubResource("M3")
+
+[node name="Crystal4" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, -0.2, 0.5, -0.4)
+material_override = SubResource("C1")
+mesh = SubResource("M4")
+
+[node name="Crystal5" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.3, 0.65, -0.36)
+material_override = SubResource("C1")
+mesh = SubResource("M5")

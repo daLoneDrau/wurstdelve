@@ -1,0 +1,171 @@
+[gd_resource type="MeshLibrary" format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_highlands_a"]
+albedo_color = Color(0.86, 0.64, 0.13, 1)
+
+[sub_resource type="BoxMesh" id="Box_highlands_a"]
+material = SubResource("Mat_highlands_a")
+
+[sub_resource type="StandardMaterial3D" id="Mat_highlands_b"]
+albedo_color = Color(0.89, 0.68, 0.16, 1)
+
+[sub_resource type="BoxMesh" id="Box_highlands_b"]
+material = SubResource("Mat_highlands_b")
+
+[sub_resource type="StandardMaterial3D" id="Mat_badlands_a"]
+albedo_color = Color(0.7, 0.16, 0.13, 1)
+
+[sub_resource type="BoxMesh" id="Box_badlands_a"]
+material = SubResource("Mat_badlands_a")
+
+[sub_resource type="StandardMaterial3D" id="Mat_badlands_b"]
+albedo_color = Color(0.73, 0.19, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="Box_badlands_b"]
+material = SubResource("Mat_badlands_b")
+
+[sub_resource type="StandardMaterial3D" id="Mat_lowlands_a"]
+albedo_color = Color(0.13, 0.34, 0.64, 1)
+
+[sub_resource type="BoxMesh" id="Box_lowlands_a"]
+material = SubResource("Mat_lowlands_a")
+
+[sub_resource type="StandardMaterial3D" id="Mat_lowlands_b"]
+albedo_color = Color(0.16, 0.39, 0.7, 1)
+
+[sub_resource type="BoxMesh" id="Box_lowlands_b"]
+material = SubResource("Mat_lowlands_b")
+
+[sub_resource type="StandardMaterial3D" id="Mat_wetlands_a"]
+albedo_color = Color(0.5, 0.7, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="Box_wetlands_a"]
+material = SubResource("Mat_wetlands_a")
+
+[sub_resource type="StandardMaterial3D" id="Mat_wetlands_b"]
+albedo_color = Color(0.54, 0.74, 0.22, 1)
+
+[sub_resource type="BoxMesh" id="Box_wetlands_b"]
+material = SubResource("Mat_wetlands_b")
+
+[sub_resource type="StandardMaterial3D" id="Mat_forest_a"]
+albedo_color = Color(0.05, 0.07, 0.24, 1)
+
+[sub_resource type="BoxMesh" id="Box_forest_a"]
+material = SubResource("Mat_forest_a")
+
+[sub_resource type="StandardMaterial3D" id="Mat_forest_b"]
+albedo_color = Color(0.06, 0.08, 0.27, 1)
+
+[sub_resource type="BoxMesh" id="Box_forest_b"]
+material = SubResource("Mat_forest_b")
+
+[sub_resource type="StandardMaterial3D" id="Mat_water"]
+albedo_color = Color(0.06, 0.38, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="Box_water"]
+material = SubResource("Mat_water")
+
+[sub_resource type="StandardMaterial3D" id="Mat_dirt"]
+albedo_color = Color(0.55, 0.36, 0.14, 1)
+
+[sub_resource type="BoxMesh" id="Box_dirt"]
+material = SubResource("Mat_dirt")
+
+[sub_resource type="StandardMaterial3D" id="Mat_road_lowlands"]
+albedo_color = Color(0.62, 0.45, 0.82, 1)
+
+[sub_resource type="BoxMesh" id="Box_road_lowlands"]
+material = SubResource("Mat_road_lowlands")
+
+[sub_resource type="StandardMaterial3D" id="Mat_cliff"]
+albedo_color = Color(0.36, 0.22, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="Box_cliff"]
+material = SubResource("Mat_cliff")
+
+[resource]
+item/0/name = "highlands_a"
+item/0/mesh = SubResource("Box_highlands_a")
+item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/shapes = []
+item/0/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/navigation_layers = 1
+item/1/name = "highlands_b"
+item/1/mesh = SubResource("Box_highlands_b")
+item/1/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/1/shapes = []
+item/1/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/1/navigation_layers = 1
+item/2/name = "badlands_a"
+item/2/mesh = SubResource("Box_badlands_a")
+item/2/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/2/shapes = []
+item/2/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/2/navigation_layers = 1
+item/3/name = "badlands_b"
+item/3/mesh = SubResource("Box_badlands_b")
+item/3/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/3/shapes = []
+item/3/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/3/navigation_layers = 1
+item/4/name = "lowlands_a"
+item/4/mesh = SubResource("Box_lowlands_a")
+item/4/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/4/shapes = []
+item/4/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/4/navigation_layers = 1
+item/5/name = "lowlands_b"
+item/5/mesh = SubResource("Box_lowlands_b")
+item/5/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/5/shapes = []
+item/5/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/5/navigation_layers = 1
+item/6/name = "wetlands_a"
+item/6/mesh = SubResource("Box_wetlands_a")
+item/6/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/6/shapes = []
+item/6/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/6/navigation_layers = 1
+item/7/name = "wetlands_b"
+item/7/mesh = SubResource("Box_wetlands_b")
+item/7/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/7/shapes = []
+item/7/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/7/navigation_layers = 1
+item/8/name = "forest_a"
+item/8/mesh = SubResource("Box_forest_a")
+item/8/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/8/shapes = []
+item/8/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/8/navigation_layers = 1
+item/9/name = "forest_b"
+item/9/mesh = SubResource("Box_forest_b")
+item/9/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/9/shapes = []
+item/9/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/9/navigation_layers = 1
+item/10/name = "water"
+item/10/mesh = SubResource("Box_water")
+item/10/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+item/10/shapes = []
+item/10/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/10/navigation_layers = 1
+item/11/name = "dirt"
+item/11/mesh = SubResource("Box_dirt")
+item/11/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+item/11/shapes = []
+item/11/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/11/navigation_layers = 1
+item/12/name = "road_lowlands"
+item/12/mesh = SubResource("Box_road_lowlands")
+item/12/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+item/12/shapes = []
+item/12/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/12/navigation_layers = 1
+item/13/name = "cliff"
+item/13/mesh = SubResource("Box_cliff")
+item/13/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/13/shapes = []
+item/13/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/13/navigation_layers = 1

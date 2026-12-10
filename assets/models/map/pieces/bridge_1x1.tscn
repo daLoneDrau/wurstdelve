@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="M0"]
+size = Vector3(1, 0.1, 0.62)
+
+[sub_resource type="BoxMesh" id="M1"]
+size = Vector3(1, 0.06, 0.05)
+
+[sub_resource type="BoxMesh" id="M2"]
+size = Vector3(0.07, 0.3, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="C0"]
+albedo_color = Color(0.45, 0.3, 0.17, 1)
+
+[sub_resource type="StandardMaterial3D" id="C1"]
+albedo_color = Color(0.3, 0.2, 0.11, 1)
+
+[node name="Bridge1x1" type="Node3D"]
+
+[node name="Deck" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+material_override = SubResource("C0")
+mesh = SubResource("M0")
+
+[node name="RailN" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, 0, 0.2, -0.28)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="RailS" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, 0, 0.2, 0.28)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="PostN1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, -0.45, 0.15, -0.28)
+material_override = SubResource("C1")
+mesh = SubResource("M2")
+
+[node name="PostS1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, -0.45, 0.15, 0.28)
+material_override = SubResource("C1")
+mesh = SubResource("M2")
+
+[node name="PostN2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, 0.45, 0.15, -0.28)
+material_override = SubResource("C1")
+mesh = SubResource("M2")
+
+[node name="PostS2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, 0.45, 0.15, 0.28)
+material_override = SubResource("C1")
+mesh = SubResource("M2")

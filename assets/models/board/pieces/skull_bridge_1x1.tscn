@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="M0"]
+size = Vector3(1, 0.1, 0.62)
+
+[sub_resource type="BoxMesh" id="M1"]
+size = Vector3(1, 0.06, 0.05)
+
+[sub_resource type="SphereMesh" id="M2"]
+radius = 0.12
+height = 0.24
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="C0"]
+albedo_color = Color(0.45, 0.3, 0.17, 1)
+
+[sub_resource type="StandardMaterial3D" id="C1"]
+albedo_color = Color(0.3, 0.2, 0.11, 1)
+
+[sub_resource type="StandardMaterial3D" id="C2"]
+albedo_color = Color(0.92, 0.92, 0.85, 1)
+
+[node name="SkullBridge1x1" type="Node3D"]
+
+[node name="Deck" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 0.1, 0)
+material_override = SubResource("C0")
+mesh = SubResource("M0")
+
+[node name="RailN" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 0.4, -0.56)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="RailS" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 0.4, 0.56)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="Skull" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 0.7, 0.56)
+material_override = SubResource("C2")
+mesh = SubResource("M2")

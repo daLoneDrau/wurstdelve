@@ -1,0 +1,39 @@
+[gd_resource type="MeshLibrary" format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground_low"]
+albedo_color = Color(0.075, 0.07, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="Box_ground_low"]
+material = SubResource("Mat_ground_low")
+
+[sub_resource type="StandardMaterial3D" id="Mat_foothills"]
+albedo_color = Color(0.5, 0.32, 0.12, 1)
+
+[sub_resource type="BoxMesh" id="Box_foothills"]
+material = SubResource("Mat_foothills")
+
+[sub_resource type="StandardMaterial3D" id="Mat_slavers_pass"]
+albedo_color = Color(0.5, 0.22, 0.36, 1)
+
+[sub_resource type="BoxMesh" id="Box_slavers_pass"]
+material = SubResource("Mat_slavers_pass")
+
+[resource]
+item/0/name = "ground_low"
+item/0/mesh = SubResource("Box_ground_low")
+item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+item/0/shapes = []
+item/0/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/0/navigation_layers = 1
+item/1/name = "foothills"
+item/1/mesh = SubResource("Box_foothills")
+item/1/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/1/shapes = []
+item/1/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/1/navigation_layers = 1
+item/2/name = "slavers_pass"
+item/2/mesh = SubResource("Box_slavers_pass")
+item/2/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/2/shapes = []
+item/2/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/2/navigation_layers = 1

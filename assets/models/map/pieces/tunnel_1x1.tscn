@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[sub_resource type="SphereMesh" id="M0"]
+radius = 0.5
+height = 1
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxMesh" id="M1"]
+size = Vector3(0.34, 0.38, 0.14)
+
+[sub_resource type="BoxMesh" id="M2"]
+size = Vector3(0.5, 0.09, 0.14)
+
+[sub_resource type="BoxMesh" id="M3"]
+size = Vector3(0.08, 0.4, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="C0"]
+albedo_color = Color(0.35, 0.32, 0.4, 1)
+
+[sub_resource type="StandardMaterial3D" id="C1"]
+albedo_color = Color(0.06, 0.05, 0.08, 1)
+
+[sub_resource type="StandardMaterial3D" id="C2"]
+albedo_color = Color(0.72, 0.72, 0.75, 1)
+
+[node name="Tunnel1x1" type="Node3D"]
+
+[node name="Hill" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 0.75, 0, 0, 0, 0.9, 0, 0, 0)
+material_override = SubResource("C0")
+mesh = SubResource("M0")
+
+[node name="Mouth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, 0, 0.19, 0.34)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="Lintel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, 0, 0.42, 0.37)
+material_override = SubResource("C2")
+mesh = SubResource("M2")
+
+[node name="PostL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, -0.21, 0.2, 0.37)
+material_override = SubResource("C2")
+mesh = SubResource("M3")
+
+[node name="PostR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -0, -0, 1, 0, 0, 0, 1, 0.21, 0.2, 0.37)
+material_override = SubResource("C2")
+mesh = SubResource("M3")

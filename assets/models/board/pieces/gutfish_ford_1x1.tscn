@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="M0"]
+size = Vector3(0.06, 0.2, 0.06)
+
+[sub_resource type="BoxMesh" id="M1"]
+size = Vector3(0.24, 0.18, 0.24)
+
+[sub_resource type="CylinderMesh" id="M2"]
+top_radius = 0
+bottom_radius = 0.2
+height = 0.3
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="C0"]
+albedo_color = Color(0.3, 0.2, 0.11, 1)
+
+[sub_resource type="StandardMaterial3D" id="C1"]
+albedo_color = Color(0.35, 0.55, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="C2"]
+albedo_color = Color(0.3, 0.75, 0.2, 1)
+
+[node name="GutfishFord1x1" type="Node3D"]
+
+[node name="Stilt1" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, -0.48, 0.2, -0.3)
+material_override = SubResource("C0")
+mesh = SubResource("M0")
+
+[node name="Hut1" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, -0.48, 0.56, -0.3)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="Cone1" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, -0.48, 1, -0.3)
+material_override = SubResource("C2")
+mesh = SubResource("M2")
+
+[node name="Stilt2" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.44, 0.2, -0.4)
+material_override = SubResource("C0")
+mesh = SubResource("M0")
+
+[node name="Hut2" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.44, 0.56, -0.4)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="Cone2" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.44, 1, -0.4)
+material_override = SubResource("C2")
+mesh = SubResource("M2")
+
+[node name="Stilt3" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 0.2, 0.48)
+material_override = SubResource("C0")
+mesh = SubResource("M0")
+
+[node name="Hut3" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 0.56, 0.48)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="Cone3" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 1, 0.48)
+material_override = SubResource("C2")
+mesh = SubResource("M2")

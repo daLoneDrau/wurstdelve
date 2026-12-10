@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[sub_resource type="CylinderMesh" id="M0"]
+top_radius = 0.16
+bottom_radius = 0.2
+height = 1.4
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="M1"]
+top_radius = 0
+bottom_radius = 0.24
+height = 0.36
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="M2"]
+size = Vector3(0.08, 0.14, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="C0"]
+albedo_color = Color(0.2, 0.6, 0.55, 1)
+
+[sub_resource type="StandardMaterial3D" id="C1"]
+albedo_color = Color(0.15, 0.4, 0.4, 1)
+
+[sub_resource type="StandardMaterial3D" id="C2"]
+albedo_color = Color(1, 0.9, 0.4, 1)
+
+[node name="TowerIsland1x1" type="Node3D"]
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 1.4, 0)
+material_override = SubResource("C0")
+mesh = SubResource("M0")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 3.16, 0)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="Window" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 2, 0.34)
+material_override = SubResource("C2")
+mesh = SubResource("M2")

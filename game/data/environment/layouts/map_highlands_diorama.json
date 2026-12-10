@@ -1,0 +1,59 @@
+{
+	"id": "map_highlands_diorama",
+	"name": "Highlands (terrain diorama)",
+	"kit": "map_diorama",
+	"layers": [
+		{
+			"name": "Ground",
+			"y": -1,
+			"origin": [
+				-1,
+				0
+			],
+			"legend": {
+				"g": "grass_a",
+				"h": "grass_b",
+				"k": "rock_a",
+				"l": "rock_b",
+				"d": "dirt",
+				"r": "dirt_rock",
+				"w": "water"
+			},
+			"rows": [
+				"lklghgwg",
+				"krrddhwh",
+				"lrlgdgwg",
+				"krgdddwh",
+				"lrhgdgwg",
+				"krdddddh",
+				"lkhghghg"
+			]
+		}
+	],
+	"pieces": [
+		{"id": "bandit_camp", "piece": "bandit_camp_1x1", "cell": [0, 5], "group": "Locations"},
+		{"id": "north_bridge", "piece": "bridge_1x1", "cell": [5, 3], "group": "Locations"},
+		{"id": "pigskin_port", "piece": "port_1x1", "cell": [3, 5], "group": "Locations"},
+		{"id": "temple_of_madness", "piece": "temple_1x1", "cell": [0, 1], "group": "Locations"},
+		{"id": "tunnel_of_terror", "piece": "tunnel_1x1", "cell": [1, 1], "group": "Locations"},
+		{"id": "watchtower", "piece": "watchtower_1x1", "cell": [5, 5], "group": "Locations"},
+		{"id": "windmill", "piece": "windmill_1x1", "cell": [3, 3], "group": "Locations"},
+		{"id": "road_pigskin_watchtower", "piece": "waymark_road_1x1", "cell": [4, 5], "group": "Roads"},
+		{"id": "road_windmill_northbridge", "piece": "waymark_road_1x1", "cell": [4, 3], "group": "Roads"},
+		{"id": "road_windmill_pigskin", "piece": "waymark_road_1x1", "cell": [3, 4], "group": "Roads"},
+		{"id": "road_windmill_west", "piece": "waymark_road_1x1", "cell": [2, 3], "group": "Roads"},
+		{"id": "path_bandit_pigskin", "piece": "waymark_path_1x1", "cell": [1, 5], "group": "Paths"},
+		{"id": "path_temple_bandit", "piece": "waymark_path_1x1", "cell": [0, 3], "group": "Paths"},
+		{"id": "path_tunnel_windmill", "piece": "waymark_path_1x1", "cell": [2, 1], "group": "Paths"},
+		{"id": "Scenery1", "piece": "tree_small_1x1", "cell": [4, 0], "group": "Scenery"},
+		{"id": "Scenery2", "piece": "tree_small_1x1", "cell": [6, 1], "group": "Scenery"},
+		{"id": "Scenery3", "piece": "tree_small_1x1", "cell": [6, 3], "group": "Scenery"},
+		{"id": "Scenery4", "piece": "tree_small_1x1", "cell": [4, 1], "group": "Scenery"},
+		{"id": "Scenery5", "piece": "tree_small_1x1", "cell": [2, 0], "group": "Scenery"},
+		{"id": "Scenery6", "piece": "tree_small_1x1", "cell": [6, 5], "group": "Scenery"},
+		{"id": "Scenery7", "piece": "boulder_1x1", "cell": [-1, 2], "group": "Scenery"},
+		{"id": "Scenery8", "piece": "boulder_1x1", "cell": [-1, 6], "group": "Scenery"}
+	],
+	"anchors": [],
+	"camera": {"projection": "orthographic", "position": [3.0, 11.5, 11.7], "target": [3.0, 0.0, 3.7], "size": 5.6}
+}

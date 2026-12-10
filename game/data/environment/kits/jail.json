@@ -1,0 +1,17 @@
+{
+	"id": "jail",
+	"name": "Imperial jail kit (placeholder primitives)",
+	"cell_size": 1.0,
+	"tileset": "res://assets/models/jail/tileset/jail_tiles.tres",
+	"pieces": {
+		"window_bars_1x1": { "scene": "res://assets/models/jail/pieces/window_bars_1x1.tscn", "footprint": [1, 1], "height": 1},
+		"iron_gate_3x1": { "scene": "res://assets/models/jail/pieces/iron_gate_3x1.tscn", "footprint": [3, 1], "height": 3},
+		"door_1x1": { "scene": "res://assets/models/jail/pieces/door_1x1.tscn", "footprint": [1, 1], "height": 2},
+		"torch_1x1": { "scene": "res://assets/models/jail/pieces/torch_1x1.tscn", "footprint": [1, 1], "height": 2},
+		"barrel_1x1": { "scene": "res://assets/models/jail/pieces/barrel_1x1.tscn", "footprint": [1, 1], "height": 1},
+		"weapon_rack_2x1": { "scene": "res://assets/models/jail/pieces/weapon_rack_2x1.tscn", "footprint": [2, 1], "height": 2},
+		"jailor_1x1": { "scene": "res://assets/models/jail/pieces/jailor_1x1.tscn", "footprint": [1, 1], "height": 2},
+		"soldier_1x1": { "scene": "res://assets/models/title/pieces/soldier_1x1.tscn", "footprint": [1, 1], "height": 2},
+		"crate_1x1": { "scene": "res://assets/models/title/pieces/crate_1x1.tscn", "footprint": [1, 1], "height": 0.8}
+	}
+}

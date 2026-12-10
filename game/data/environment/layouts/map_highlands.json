@@ -1,0 +1,46 @@
+{
+	"id": "map_highlands",
+	"name": "Highlands (first map layout)",
+	"kit": "map_tokens",
+	"layers": [
+		{
+			"name": "Floor",
+			"y": -1,
+			"origin": [
+				-1,
+				0
+			],
+			"legend": {
+				"g": "ground",
+				"t": "track"
+			},
+			"rows": [
+				"gggggggg",
+				"gttttggg",
+				"gtggtggg",
+				"gtgttttg",
+				"gtggtggg",
+				"gttttttg",
+				"gggggggg"
+			]
+		}
+	],
+	"pieces": [
+		{"id": "bandit_camp", "piece": "settlement_slavers_pass_1x1", "cell": [0, 5], "group": "Locations"},
+		{"id": "north_bridge", "piece": "location_foothills_1x1", "cell": [5, 3], "group": "Locations"},
+		{"id": "pigskin_port", "piece": "settlement_foothills_1x1", "cell": [3, 5], "group": "Locations"},
+		{"id": "temple_of_madness", "piece": "location_slavers_pass_1x1", "cell": [0, 1], "group": "Locations"},
+		{"id": "tunnel_of_terror", "piece": "location_slavers_pass_1x1", "cell": [1, 1], "group": "Locations"},
+		{"id": "watchtower", "piece": "settlement_foothills_1x1", "cell": [5, 5], "group": "Locations"},
+		{"id": "windmill", "piece": "location_foothills_1x1", "cell": [3, 3], "group": "Locations"},
+		{"id": "road_pigskin_watchtower", "piece": "road_foothills_1x1", "cell": [4, 5], "group": "Roads"},
+		{"id": "road_windmill_northbridge", "piece": "road_foothills_1x1", "cell": [4, 3], "group": "Roads"},
+		{"id": "road_windmill_pigskin", "piece": "road_foothills_1x1", "cell": [3, 4], "group": "Roads"},
+		{"id": "road_windmill_west", "piece": "road_foothills_1x1", "cell": [2, 3], "group": "Roads"},
+		{"id": "path_bandit_pigskin", "piece": "path_foothills_1x1", "cell": [1, 5], "group": "Paths"},
+		{"id": "path_temple_bandit", "piece": "path_slavers_pass_1x1", "cell": [0, 3], "group": "Paths"},
+		{"id": "path_tunnel_windmill", "piece": "path_foothills_1x1", "cell": [2, 1], "group": "Paths"}
+	],
+	"anchors": [],
+	"camera": {"projection": "orthographic", "position": [3.0, 12.1, 10.7], "target": [3.0, 0.0, 3.7], "size": 5.6}
+}

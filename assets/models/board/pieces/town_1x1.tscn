@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="M0"]
+size = Vector3(0.34, 0.3, 0.34)
+
+[sub_resource type="PrismMesh" id="M1"]
+left_to_right = 0.5
+size = Vector3(0.42, 0.2, 0.34)
+
+[sub_resource type="BoxMesh" id="M2"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[sub_resource type="PrismMesh" id="M3"]
+left_to_right = 0.5
+size = Vector3(0.38, 0.2, 0.3)
+
+[sub_resource type="BoxMesh" id="M4"]
+size = Vector3(0.36, 0.3, 0.36)
+
+[sub_resource type="PrismMesh" id="M5"]
+left_to_right = 0.5
+size = Vector3(0.44, 0.2, 0.36)
+
+[sub_resource type="StandardMaterial3D" id="C0"]
+albedo_color = Color(0.85, 0.8, 0.7, 1)
+
+[sub_resource type="StandardMaterial3D" id="C1"]
+albedo_color = Color(0.55, 0.23, 0.17, 1)
+
+[node name="Town1x1" type="Node3D"]
+
+[node name="House1" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, -0.44, 0.3, -0.36)
+material_override = SubResource("C0")
+mesh = SubResource("M0")
+
+[node name="Roof1" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, -0.44, 0.76, -0.36)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="House2" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.4, 0.3, -0.4)
+material_override = SubResource("C0")
+mesh = SubResource("M2")
+
+[node name="Roof2" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.4, 0.76, -0.4)
+material_override = SubResource("C1")
+mesh = SubResource("M3")
+
+[node name="House3" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 0.3, 0.44)
+material_override = SubResource("C0")
+mesh = SubResource("M4")
+
+[node name="Roof3" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 0.76, 0.44)
+material_override = SubResource("C1")
+mesh = SubResource("M5")

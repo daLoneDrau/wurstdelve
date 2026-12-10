@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://game/environment/tile_environment.tscn" id="1_env"]
+
+[sub_resource type="Environment" id="Environment_map"]
+background_mode = 1
+background_color = Color(0.07, 0.065, 0.085, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.74, 0.85, 1)
+ambient_light_energy = 0.6
+
+[node name="HighlandsMap" type="Node3D"]
+
+[node name="TileEnvironment" parent="." instance=ExtResource("1_env")]
+layout_id = "map_highlands"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_map")

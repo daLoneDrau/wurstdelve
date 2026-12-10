@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[sub_resource type="CylinderMesh" id="M0"]
+top_radius = 0.12
+bottom_radius = 0.22
+height = 0.9
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="M1"]
+radius = 0.42
+height = 0.84
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="M2"]
+radius = 0.28
+height = 0.56
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxMesh" id="M3"]
+size = Vector3(0.3, 0.12, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="C0"]
+albedo_color = Color(0.15, 0.1, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="C1"]
+albedo_color = Color(0.12, 0.28, 0.14, 1)
+
+[sub_resource type="StandardMaterial3D" id="C2"]
+albedo_color = Color(0.16, 0.34, 0.16, 1)
+
+[node name="BlackTree1x1" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 0.9, 0)
+material_override = SubResource("C0")
+mesh = SubResource("M0")
+
+[node name="CanopyA" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 1.4, 0, 0, 0, 2, 0, 2.2, 0)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="CanopyB" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.4, 1.9, 0.2)
+material_override = SubResource("C2")
+mesh = SubResource("M2")
+
+[node name="Root" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.53209, 0, -1.28558, -0, 2, 0, 1.28558, 0, 1.53209, 0.36, 0.12, 0.36)
+material_override = SubResource("C0")
+mesh = SubResource("M3")

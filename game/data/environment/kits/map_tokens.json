@@ -1,0 +1,16 @@
+{
+	"id": "map_tokens",
+	"name": "Map token board kit (placeholder primitives)",
+	"cell_size": 1.0,
+	"tileset": "res://assets/models/map/tileset/map_tiles.tres",
+	"pieces": {
+		"location_foothills_1x1": { "scene": "res://assets/models/map/pieces/location_foothills_1x1.tscn", "footprint": [1, 1], "height": 0.36 },
+		"settlement_foothills_1x1": { "scene": "res://assets/models/map/pieces/settlement_foothills_1x1.tscn", "footprint": [1, 1], "height": 0.36 },
+		"road_foothills_1x1": { "scene": "res://assets/models/map/pieces/road_foothills_1x1.tscn", "footprint": [1, 1], "height": 0.26 },
+		"path_foothills_1x1": { "scene": "res://assets/models/map/pieces/path_foothills_1x1.tscn", "footprint": [1, 1], "height": 0.26 },
+		"location_slavers_pass_1x1": { "scene": "res://assets/models/map/pieces/location_slavers_pass_1x1.tscn", "footprint": [1, 1], "height": 0.36 },
+		"settlement_slavers_pass_1x1": { "scene": "res://assets/models/map/pieces/settlement_slavers_pass_1x1.tscn", "footprint": [1, 1], "height": 0.36 },
+		"road_slavers_pass_1x1": { "scene": "res://assets/models/map/pieces/road_slavers_pass_1x1.tscn", "footprint": [1, 1], "height": 0.26 },
+		"path_slavers_pass_1x1": { "scene": "res://assets/models/map/pieces/path_slavers_pass_1x1.tscn", "footprint": [1, 1], "height": 0.26 }
+	}
+}

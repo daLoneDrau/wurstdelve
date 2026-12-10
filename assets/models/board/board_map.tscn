@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/environment/map_board.gd" id="1_board"]
+[ext_resource type="PackedScene" path="res://game/environment/tile_environment.tscn" id="2_env"]
+
+[sub_resource type="Environment" id="Environment_board"]
+background_mode = 1
+background_color = Color(0.03, 0.03, 0.05, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.85, 0.84, 0.95, 1)
+ambient_light_energy = 0.7
+
+[node name="BoardMap" type="Node3D"]
+script = ExtResource("1_board")
+
+[node name="TileEnvironment" parent="." instance=ExtResource("2_env")]
+unique_name_in_owner = true
+layout_id = "board"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_board")

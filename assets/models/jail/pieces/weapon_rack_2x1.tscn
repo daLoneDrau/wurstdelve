@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_0"]
+albedo_color = Color(0.38, 0.26, 0.14, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_1"]
+albedo_color = Color(0.24, 0.16, 0.09, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_2"]
+albedo_color = Color(0.7, 0.7, 0.75, 1)
+
+[node name="WeaponRack2x1" type="Node3D"]
+
+[node name="Board" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.9, 0, 0, 0, 1.5, 0, 0, 0, 0.08, 0, 0.95, -0.38)
+material_override = SubResource("Mat_0")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.9, 0, 0, 0, 0.12, 0, 0, 0, 0.5, 0, 0.06, -0.15)
+material_override = SubResource("Mat_1")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Pole1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.05, 0, 0, 0, 1.9, 0, 0, 0, 0.05, -0.7, 1, -0.25)
+material_override = SubResource("Mat_1")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Tip1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.09, 0, 0, 0, 0.22, 0, 0, 0, 0.05, -0.7, 2.02, -0.25)
+material_override = SubResource("Mat_2")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Pole2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.05, 0, 0, 0, 1.9, 0, 0, 0, 0.05, -0.25, 1, -0.25)
+material_override = SubResource("Mat_1")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Tip2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.09, 0, 0, 0, 0.22, 0, 0, 0, 0.05, -0.25, 2.02, -0.25)
+material_override = SubResource("Mat_2")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Pole3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.05, 0, 0, 0, 1.9, 0, 0, 0, 0.05, 0.2, 1, -0.25)
+material_override = SubResource("Mat_1")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Tip3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.09, 0, 0, 0, 0.22, 0, 0, 0, 0.05, 0.2, 2.02, -0.25)
+material_override = SubResource("Mat_2")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Pole4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.05, 0, 0, 0, 1.9, 0, 0, 0, 0.05, 0.65, 1, -0.25)
+material_override = SubResource("Mat_1")
+mesh = SubResource("BoxMesh_box")
+
+[node name="Tip4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.09, 0, 0, 0, 0.22, 0, 0, 0, 0.05, 0.65, 2.02, -0.25)
+material_override = SubResource("Mat_2")
+mesh = SubResource("BoxMesh_box")

@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="M0"]
+size = Vector3(0.56, 0.4, 0.42)
+
+[sub_resource type="PrismMesh" id="M1"]
+left_to_right = 0.5
+size = Vector3(0.66, 0.26, 0.5)
+
+[sub_resource type="BoxMesh" id="M2"]
+size = Vector3(0.14, 0.26, 0.03)
+
+[sub_resource type="BoxMesh" id="M3"]
+size = Vector3(0.12, 0.1, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="C0"]
+albedo_color = Color(0.85, 0.8, 0.7, 1)
+
+[sub_resource type="StandardMaterial3D" id="C1"]
+albedo_color = Color(0.2, 0.35, 0.7, 1)
+
+[sub_resource type="StandardMaterial3D" id="C2"]
+albedo_color = Color(0.3, 0.2, 0.11, 1)
+
+[sub_resource type="StandardMaterial3D" id="C3"]
+albedo_color = Color(0.55, 0.4, 0.24, 1)
+
+[node name="LastChance1x1" type="Node3D"]
+
+[node name="Inn" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 0.4, 0)
+material_override = SubResource("C0")
+mesh = SubResource("M0")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 1, 0)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0, 0.28, 0.44)
+material_override = SubResource("C2")
+mesh = SubResource("M2")
+
+[node name="Sign" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.64, 0.72, 0.4)
+material_override = SubResource("C3")
+mesh = SubResource("M3")

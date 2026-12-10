@@ -1,0 +1,19 @@
+{
+	"id": "map_diorama",
+	"name": "Map terrain diorama kit (placeholder primitives)",
+	"cell_size": 1.0,
+	"tileset": "res://assets/models/map/tileset/map_diorama_tiles.tres",
+	"pieces": {
+		"windmill_1x1": { "scene": "res://assets/models/map/pieces/windmill_1x1.tscn", "footprint": [1, 1], "height": 1.2 },
+		"tunnel_1x1": { "scene": "res://assets/models/map/pieces/tunnel_1x1.tscn", "footprint": [1, 1], "height": 0.6 },
+		"temple_1x1": { "scene": "res://assets/models/map/pieces/temple_1x1.tscn", "footprint": [1, 1], "height": 0.8 },
+		"port_1x1": { "scene": "res://assets/models/map/pieces/port_1x1.tscn", "footprint": [1, 1], "height": 0.7 },
+		"watchtower_1x1": { "scene": "res://assets/models/map/pieces/watchtower_1x1.tscn", "footprint": [1, 1], "height": 1.7 },
+		"bandit_camp_1x1": { "scene": "res://assets/models/map/pieces/bandit_camp_1x1.tscn", "footprint": [1, 1], "height": 0.9 },
+		"bridge_1x1": { "scene": "res://assets/models/map/pieces/bridge_1x1.tscn", "footprint": [1, 1], "height": 0.4 },
+		"waymark_road_1x1": { "scene": "res://assets/models/map/pieces/waymark_road_1x1.tscn", "footprint": [1, 1], "height": 0.15 },
+		"waymark_path_1x1": { "scene": "res://assets/models/map/pieces/waymark_path_1x1.tscn", "footprint": [1, 1], "height": 0.15 },
+		"tree_small_1x1": { "scene": "res://assets/models/map/pieces/tree_small_1x1.tscn", "footprint": [1, 1], "height": 1.2 },
+		"boulder_1x1": { "scene": "res://assets/models/map/pieces/boulder_1x1.tscn", "footprint": [1, 1], "height": 0.4 }
+	}
+}

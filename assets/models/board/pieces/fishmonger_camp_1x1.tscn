@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="M0"]
+size = Vector3(0.34, 0.32, 0.3)
+
+[sub_resource type="PrismMesh" id="M1"]
+left_to_right = 0.5
+size = Vector3(0.42, 0.2, 0.36)
+
+[sub_resource type="BoxMesh" id="M2"]
+size = Vector3(0.56, 0.12, 0.2)
+
+[sub_resource type="BoxMesh" id="M3"]
+size = Vector3(0.03, 0.4, 0.03)
+
+[sub_resource type="BoxMesh" id="M4"]
+size = Vector3(0.2, 0.26, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="C0"]
+albedo_color = Color(0.45, 0.3, 0.17, 1)
+
+[sub_resource type="StandardMaterial3D" id="C1"]
+albedo_color = Color(0.55, 0.23, 0.17, 1)
+
+[sub_resource type="StandardMaterial3D" id="C2"]
+albedo_color = Color(0.55, 0.4, 0.24, 1)
+
+[sub_resource type="StandardMaterial3D" id="C3"]
+albedo_color = Color(0.3, 0.2, 0.11, 1)
+
+[sub_resource type="StandardMaterial3D" id="C4"]
+albedo_color = Color(0.85, 0.8, 0.7, 1)
+
+[node name="FishmongerCamp1x1" type="Node3D"]
+
+[node name="Hut" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, -0.32, 0.32, -0.28)
+material_override = SubResource("C0")
+mesh = SubResource("M0")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, -0.32, 0.8, -0.28)
+material_override = SubResource("C1")
+mesh = SubResource("M1")
+
+[node name="Hull" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.24, 0.12, 0.52)
+material_override = SubResource("C2")
+mesh = SubResource("M2")
+
+[node name="Mast" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.24, 0.6, 0.52)
+material_override = SubResource("C3")
+mesh = SubResource("M3")
+
+[node name="Sail" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, -0, -0, 2, 0, 0, 0, 2, 0.24, 0.68, 0.52)
+material_override = SubResource("C4")
+mesh = SubResource("M4")
