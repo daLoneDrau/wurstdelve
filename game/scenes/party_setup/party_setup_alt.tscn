@@ -1,0 +1,906 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/scenes/party_setup/party_setup_alt_scene.gd" id="1_scene"]
+[ext_resource type="Script" path="res://game/ui/action_button.gd" id="2_action"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/Jersey15-Regular.ttf" id="3_j15"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/Jersey10-Regular.ttf" id="4_j10"]
+
+[sub_resource type="StyleBoxFlat" id="SB_zone"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1098, 0.102, 0.1333, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4667, 0.4471, 0.5412, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_stage"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.07843, 0.07059, 0.09804, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4667, 0.4471, 0.5412, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_parchment"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.9098, 0.8275, 0.6353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_mission"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.9098, 0.8275, 0.6353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_card"]
+bg_color = Color(0.9098, 0.8275, 0.6353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.949, 0.7608, 0.1882, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_card_header"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.4784, 0.1098, 0.1412, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_button"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.9098, 0.8275, 0.6353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_button_hover"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.9098, 0.8275, 0.6353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.949, 0.7608, 0.1882, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_button_on"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.4784, 0.1098, 0.1412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.949, 0.7608, 0.1882, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_button_off"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+bg_color = Color(0.749, 0.6824, 0.5333, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_primary"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(0.4784, 0.1098, 0.1412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4784, 0.1098, 0.1412, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_primary_hover"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(0.5765, 0.1882, 0.2275, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.949, 0.7608, 0.1882, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_tab_off"]
+content_margin_left = 14.0
+content_margin_top = 1.0
+content_margin_right = 14.0
+content_margin_bottom = 1.0
+bg_color = Color(0.8627, 0.7686, 0.5569, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_tab_on"]
+content_margin_left = 14.0
+content_margin_top = 1.0
+content_margin_right = 14.0
+content_margin_bottom = 1.0
+bg_color = Color(0.4784, 0.1098, 0.1412, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_tab_label"]
+content_margin_left = 8.0
+content_margin_top = 1.0
+content_margin_right = 8.0
+content_margin_bottom = 1.0
+bg_color = Color(0.4784, 0.1098, 0.1412, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_chip"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+bg_color = Color(0.949, 0.7608, 0.1882, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_face"]
+bg_color = Color(0.749, 0.6824, 0.5333, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_cell"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+bg_color = Color(0.9098, 0.8275, 0.6353, 1)
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_cell_best"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+bg_color = Color(0.949, 0.7608, 0.1882, 1)
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_empty_slot"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4667, 0.4471, 0.5412, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_rule"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+draw_center = false
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxEmpty" id="SB_none"]
+
+[sub_resource type="Theme" id="Theme_party_setup"]
+default_font = ExtResource("4_j10")
+default_font_size = 16
+Button/colors/font_color = Color(0.1647, 0.102, 0.07843, 1)
+Button/colors/font_hover_color = Color(0.1647, 0.102, 0.07843, 1)
+Button/colors/font_focus_color = Color(0.1647, 0.102, 0.07843, 1)
+Button/colors/font_pressed_color = Color(0.9647, 0.9059, 0.7569, 1)
+Button/colors/font_hover_pressed_color = Color(0.9647, 0.9059, 0.7569, 1)
+Button/colors/font_disabled_color = Color(0.3608, 0.3098, 0.2392, 1)
+Button/font_sizes/font_size = 18
+Button/fonts/font = ExtResource("3_j15")
+Button/styles/disabled = SubResource("SB_button_off")
+Button/styles/focus = SubResource("SB_none")
+Button/styles/hover = SubResource("SB_button_hover")
+Button/styles/hover_pressed = SubResource("SB_button_on")
+Button/styles/normal = SubResource("SB_button")
+Button/styles/pressed = SubResource("SB_button_on")
+Label/colors/font_color = Color(0.1647, 0.102, 0.07843, 1)
+PsCard/base_type = &"PanelContainer"
+PsCard/styles/panel = SubResource("SB_card")
+PsCardHeader/base_type = &"PanelContainer"
+PsCardHeader/styles/panel = SubResource("SB_card_header")
+PsCell/base_type = &"Label"
+PsCell/colors/font_color = Color(0.1647, 0.102, 0.07843, 1)
+PsCell/font_sizes/font_size = 18
+PsCell/fonts/font = ExtResource("3_j15")
+PsCell/styles/normal = SubResource("SB_cell")
+PsCellBest/base_type = &"Label"
+PsCellBest/colors/font_color = Color(0.1647, 0.102, 0.07843, 1)
+PsCellBest/font_sizes/font_size = 18
+PsCellBest/fonts/font = ExtResource("3_j15")
+PsCellBest/styles/normal = SubResource("SB_cell_best")
+PsChip/base_type = &"Label"
+PsChip/colors/font_color = Color(0.1647, 0.102, 0.07843, 1)
+PsChip/font_sizes/font_size = 16
+PsChip/fonts/font = ExtResource("3_j15")
+PsChip/styles/normal = SubResource("SB_chip")
+PsDim/base_type = &"Label"
+PsDim/colors/font_color = Color(0.3608, 0.3098, 0.2392, 1)
+PsEmptySlot/base_type = &"Label"
+PsEmptySlot/colors/font_color = Color(0.749, 0.6824, 0.5333, 1)
+PsEmptySlot/styles/normal = SubResource("SB_empty_slot")
+PsFace/base_type = &"Label"
+PsFace/colors/font_color = Color(0.3608, 0.3098, 0.2392, 1)
+PsFace/styles/normal = SubResource("SB_face")
+PsHeading/base_type = &"Label"
+PsHeading/colors/font_color = Color(0.9647, 0.9059, 0.7569, 1)
+PsHeading/font_sizes/font_size = 18
+PsHeading/fonts/font = ExtResource("3_j15")
+PsInk/base_type = &"Label"
+PsInk/colors/font_color = Color(0.1647, 0.102, 0.07843, 1)
+PsInk/font_sizes/font_size = 18
+PsInk/fonts/font = ExtResource("3_j15")
+PsMission/base_type = &"PanelContainer"
+PsMission/styles/panel = SubResource("SB_mission")
+PsName/base_type = &"Label"
+PsName/colors/font_color = Color(0.4784, 0.1098, 0.1412, 1)
+PsName/font_sizes/font_size = 24
+PsName/fonts/font = ExtResource("3_j15")
+PsBigName/base_type = &"Label"
+PsBigName/colors/font_color = Color(0.1647, 0.102, 0.07843, 1)
+PsBigName/font_sizes/font_size = 32
+PsBigName/fonts/font = ExtResource("3_j15")
+PsOnDark/base_type = &"Label"
+PsOnDark/colors/font_color = Color(0.749, 0.6824, 0.5333, 1)
+PsParchment/base_type = &"PanelContainer"
+PsParchment/styles/panel = SubResource("SB_parchment")
+PsPrimary/base_type = &"Button"
+PsPrimary/colors/font_color = Color(0.9647, 0.9059, 0.7569, 1)
+PsPrimary/colors/font_hover_color = Color(0.9647, 0.9059, 0.7569, 1)
+PsPrimary/colors/font_pressed_color = Color(0.9647, 0.9059, 0.7569, 1)
+PsPrimary/colors/font_focus_color = Color(0.9647, 0.9059, 0.7569, 1)
+PsPrimary/styles/hover = SubResource("SB_primary_hover")
+PsPrimary/styles/normal = SubResource("SB_primary")
+PsPrimary/styles/pressed = SubResource("SB_primary_hover")
+PsRow/base_type = &"Button"
+PsRow/styles/normal = SubResource("SB_button")
+PsRow/styles/hover = SubResource("SB_button_hover")
+PsRow/styles/pressed = SubResource("SB_button_hover")
+PsRowName/base_type = &"Label"
+PsRowName/colors/font_color = Color(0.1647, 0.102, 0.07843, 1)
+PsRowName/font_sizes/font_size = 18
+PsRowName/fonts/font = ExtResource("3_j15")
+PsRowNameOn/base_type = &"Label"
+PsRowNameOn/colors/font_color = Color(0.9647, 0.9059, 0.7569, 1)
+PsRowNameOn/font_sizes/font_size = 18
+PsRowNameOn/fonts/font = ExtResource("3_j15")
+PsRowSelected/base_type = &"Button"
+PsRowSelected/colors/font_color = Color(0.9647, 0.9059, 0.7569, 1)
+PsRowSelected/colors/font_hover_color = Color(0.9647, 0.9059, 0.7569, 1)
+PsRowSelected/colors/font_pressed_color = Color(0.9647, 0.9059, 0.7569, 1)
+PsRowSelected/colors/font_focus_color = Color(0.9647, 0.9059, 0.7569, 1)
+PsRowSelected/styles/hover = SubResource("SB_button_on")
+PsRowSelected/styles/normal = SubResource("SB_button_on")
+PsRowSelected/styles/pressed = SubResource("SB_button_on")
+PsRule/base_type = &"Label"
+PsRule/colors/font_color = Color(0.1647, 0.102, 0.07843, 1)
+PsRule/styles/normal = SubResource("SB_rule")
+PsSlotSelected/base_type = &"Button"
+PsSlotSelected/styles/hover = SubResource("SB_button_hover")
+PsSlotSelected/styles/normal = SubResource("SB_button_hover")
+PsSlotSelected/styles/pressed = SubResource("SB_button_hover")
+PsStage/base_type = &"PanelContainer"
+PsStage/styles/panel = SubResource("SB_stage")
+PsStatKey/base_type = &"Label"
+PsStatKey/colors/font_color = Color(0.4784, 0.1098, 0.1412, 1)
+PsStatValue/base_type = &"Label"
+PsStatValue/colors/font_color = Color(0.1647, 0.102, 0.07843, 1)
+PsStatValue/font_sizes/font_size = 22
+PsStatValue/fonts/font = ExtResource("3_j15")
+PsTab/base_type = &"Label"
+PsTab/colors/font_color = Color(0.9647, 0.9059, 0.7569, 1)
+PsTab/font_sizes/font_size = 16
+PsTab/fonts/font = ExtResource("3_j15")
+PsTab/styles/normal = SubResource("SB_tab_label")
+PsTabButton/base_type = &"Button"
+PsTabButton/colors/font_color = Color(0.1647, 0.102, 0.07843, 1)
+PsTabButton/colors/font_pressed_color = Color(0.9647, 0.9059, 0.7569, 1)
+PsTabButton/colors/font_hover_pressed_color = Color(0.9647, 0.9059, 0.7569, 1)
+PsTabButton/font_sizes/font_size = 16
+PsTabButton/styles/hover = SubResource("SB_tab_off")
+PsTabButton/styles/hover_pressed = SubResource("SB_tab_on")
+PsTabButton/styles/normal = SubResource("SB_tab_off")
+PsTabButton/styles/pressed = SubResource("SB_tab_on")
+PsTagline/base_type = &"Label"
+PsTagline/colors/font_color = Color(0.949, 0.7608, 0.1882, 1)
+PsTitle/base_type = &"Label"
+PsTitle/colors/font_color = Color(0.9647, 0.9059, 0.7569, 1)
+PsTitle/font_sizes/font_size = 32
+PsTitle/fonts/font = ExtResource("3_j15")
+PsZone/base_type = &"PanelContainer"
+PsZone/styles/panel = SubResource("SB_zone")
+
+[sub_resource type="Environment" id="Environment_stage"]
+background_mode = 1
+background_color = Color(0.07843, 0.07059, 0.09804, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="PartySetupAlt" type="Node"]
+script = ExtResource("1_scene")
+
+[node name="Screen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_party_setup")
+
+[node name="Backdrop" type="ColorRect" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1098, 0.102, 0.1333, 1)
+
+[node name="Margin" type="MarginContainer" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Layout" type="VBoxContainer" parent="Screen/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleBar" type="PanelContainer" parent="Screen/Margin/Layout"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_type_variation = &"PsZone"
+
+[node name="TitleMargin" type="MarginContainer" parent="Screen/Margin/Layout/TitleBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 6
+
+[node name="TitleRow" type="HBoxContainer" parent="Screen/Margin/Layout/TitleBar/TitleMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleColumn" type="VBoxContainer" parent="Screen/Margin/Layout/TitleBar/TitleMargin/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Screen/Margin/Layout/TitleBar/TitleMargin/TitleRow/TitleColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PsTitle"
+text = "ASSEMBLE YOUR PARTY"
+
+[node name="TagLineLabel" type="Label" parent="Screen/Margin/Layout/TitleBar/TitleMargin/TitleRow/TitleColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PsTagline"
+text = "TAGLINE"
+text_overrun_behavior = 3
+
+[node name="MissionPanel" type="PanelContainer" parent="Screen/Margin/Layout/TitleBar/TitleMargin/TitleRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PsMission"
+
+[node name="MissionLabel" type="Label" parent="Screen/Margin/Layout/TitleBar/TitleMargin/TitleRow/MissionPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PsInk"
+text = "MISSION"
+
+[node name="Columns" type="HBoxContainer" parent="Screen/Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="CompareZone" type="PanelContainer" parent="Screen/Margin/Layout/Columns"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(616, 0)
+layout_mode = 2
+theme_type_variation = &"PsZone"
+
+[node name="CompareBox" type="VBoxContainer" parent="Screen/Margin/Layout/Columns/CompareZone"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CompareHeader" type="Label" parent="Screen/Margin/Layout/Columns/CompareZone/CompareBox"]
+layout_mode = 2
+theme_type_variation = &"PsHeading"
+text = "COMPARE · CLICK A NAME TO SELECT · YELLOW = BEST"
+
+[node name="CompareScroll" type="ScrollContainer" parent="Screen/Margin/Layout/Columns/CompareZone/CompareBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="CompareGrid" type="GridContainer" parent="Screen/Margin/Layout/Columns/CompareZone/CompareBox/CompareScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 9
+
+[node name="RosterZone" type="PanelContainer" parent="Screen/Margin/Layout/Columns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_type_variation = &"PsZone"
+
+[node name="RosterBox" type="VBoxContainer" parent="Screen/Margin/Layout/Columns/RosterZone"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="RosterHeader" type="Label" parent="Screen/Margin/Layout/Columns/RosterZone/RosterBox"]
+layout_mode = 2
+theme_type_variation = &"PsHeading"
+text = "ROSTER"
+
+[node name="RosterScroll" type="ScrollContainer" parent="Screen/Margin/Layout/Columns/RosterZone/RosterBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RosterList" type="VBoxContainer" parent="Screen/Margin/Layout/Columns/RosterZone/RosterBox/RosterScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Middle" type="VBoxContainer" parent="Screen/Margin/Layout/Columns"]
+custom_minimum_size = Vector2(326, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StageZone" type="PanelContainer" parent="Screen/Margin/Layout/Columns/Middle"]
+custom_minimum_size = Vector2(0, 196)
+layout_mode = 2
+theme_type_variation = &"PsStage"
+
+[node name="StageView" type="SubViewportContainer" parent="Screen/Margin/Layout/Columns/Middle/StageZone"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+
+[node name="StageViewport" type="SubViewport" parent="Screen/Margin/Layout/Columns/Middle/StageZone/StageView"]
+unique_name_in_owner = true
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(322, 192)
+render_target_update_mode = 4
+
+[node name="StageCamera" type="Camera3D" parent="Screen/Margin/Layout/Columns/Middle/StageZone/StageView/StageViewport"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.9986295, 0.05233596, 0, -0.05233596, 0.9986295, 0, 1.2, 3.1538615)
+environment = SubResource("Environment_stage")
+current = true
+fov = 40.0
+
+[node name="StageLight" type="DirectionalLight3D" parent="Screen/Margin/Layout/Columns/Middle/StageZone/StageView/StageViewport"]
+transform = Transform3D(0.81915206, 0.4055798, -0.4055798, 0, 0.70710677, 0.70710677, 0.57357645, -0.579228, 0.579228, 0, 0, 0)
+light_energy = 0.6
+
+[node name="ModelAnchor" type="Node3D" parent="Screen/Margin/Layout/Columns/Middle/StageZone/StageView/StageViewport"]
+unique_name_in_owner = true
+
+[node name="StagePlaceholder" type="Label" parent="Screen/Margin/Layout/Columns/Middle/StageZone"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PsOnDark"
+text = "NO 3D MODEL YET"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PartyZone" type="PanelContainer" parent="Screen/Margin/Layout/Columns/Middle"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"PsZone"
+
+[node name="PartyBox" type="VBoxContainer" parent="Screen/Margin/Layout/Columns/Middle/PartyZone"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PartyHeader" type="HBoxContainer" parent="Screen/Margin/Layout/Columns/Middle/PartyZone/PartyBox"]
+layout_mode = 2
+
+[node name="PartyLabel" type="Label" parent="Screen/Margin/Layout/Columns/Middle/PartyZone/PartyBox/PartyHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PsHeading"
+text = "PARTY"
+
+[node name="PartyCountLabel" type="Label" parent="Screen/Margin/Layout/Columns/Middle/PartyZone/PartyBox/PartyHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PsHeading"
+theme_override_colors/font_color = Color(0.949, 0.7608, 0.1882, 1)
+text = "0 / 4"
+
+[node name="SlotList" type="VBoxContainer" parent="Screen/Margin/Layout/Columns/Middle/PartyZone/PartyBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SheetZone" type="PanelContainer" parent="Screen/Margin/Layout/Columns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+theme_type_variation = &"PsZone"
+
+[node name="SheetPanel" type="PanelContainer" parent="Screen/Margin/Layout/Columns/SheetZone"]
+layout_mode = 2
+theme_type_variation = &"PsParchment"
+
+[node name="SheetBox" type="VBoxContainer" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="SheetHeader" type="HBoxContainer" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox"]
+layout_mode = 2
+
+[node name="NameBox" type="VBoxContainer" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/SheetHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="NameLabel" type="Label" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/SheetHeader/NameBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PsName"
+text = "NAME"
+
+[node name="ClassesLabel" type="Label" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/SheetHeader/NameBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Classes"
+
+[node name="InPartyTag" type="Label" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/SheetHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"PsChip"
+text = "IN PARTY · SLOT 1"
+
+[node name="Tabs" type="HBoxContainer" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ProfileTab" type="Button" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PsTabButton"
+toggle_mode = true
+button_pressed = true
+text = "PROFILE"
+
+[node name="BioTab" type="Button" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PsTabButton"
+toggle_mode = true
+text = "BIO"
+
+[node name="ProfilePage" type="ScrollContainer" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ProfileBox" type="VBoxContainer" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/ProfilePage"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+[node name="StatsRow" type="HBoxContainer" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/ProfilePage/ProfileBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="SkillRow" type="HBoxContainer" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/ProfilePage/ProfileBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SkillTab" type="Label" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/ProfilePage/ProfileBox/SkillRow"]
+layout_mode = 2
+theme_type_variation = &"PsTab"
+text = "SKILL"
+
+[node name="SkillLabel" type="Label" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/ProfilePage/ProfileBox/SkillRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PsInk"
+autowrap_mode = 3
+
+[node name="ItemsTab" type="Label" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/ProfilePage/ProfileBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = &"PsTab"
+text = "STARTING ITEMS"
+
+[node name="ItemList" type="VBoxContainer" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/ProfilePage/ProfileBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="WeaknessHeader" type="HBoxContainer" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/ProfilePage/ProfileBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WeaknessTab" type="Label" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/ProfilePage/ProfileBox/WeaknessHeader"]
+layout_mode = 2
+theme_type_variation = &"PsTab"
+text = "WEAKNESSES"
+
+[node name="WeaknessInfo" type="Label" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/ProfilePage/ProfileBox/WeaknessHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PsDim"
+
+[node name="WeaknessList" type="VBoxContainer" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/ProfilePage/ProfileBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="DrawRow" type="HBoxContainer" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/ProfilePage/ProfileBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DrawButton" type="Button" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/ProfilePage/ProfileBox/DrawRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "DRAW WEAKNESS"
+script = ExtResource("2_action")
+key_name = "W"
+
+[node name="DrawHint" type="Label" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/ProfilePage/ProfileBox/DrawRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PsDim"
+autowrap_mode = 3
+
+[node name="BioPage" type="ScrollContainer" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="BioBox" type="VBoxContainer" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/BioPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BioMetaLabel" type="Label" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/BioPage/BioBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PsRule"
+autowrap_mode = 3
+
+[node name="BioLabel" type="Label" parent="Screen/Margin/Layout/Columns/SheetZone/SheetPanel/SheetBox/BioPage/BioBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ActionZone" type="PanelContainer" parent="Screen/Margin/Layout"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_type_variation = &"PsZone"
+
+[node name="Actions" type="HBoxContainer" parent="Screen/Margin/Layout/ActionZone"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BackButton" type="Button" parent="Screen/Margin/Layout/ActionZone/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+text = "BACK"
+script = ExtResource("2_action")
+key_name = "Escape"
+
+[node name="CompareButton" type="Button" parent="Screen/Margin/Layout/ActionZone/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+text = "COMPARE STATS"
+script = ExtResource("2_action")
+key_name = "V"
+
+[node name="StatusLabel" type="Label" parent="Screen/Margin/Layout/ActionZone/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PsOnDark"
+horizontal_alignment = 2
+
+[node name="PartyButton" type="Button" parent="Screen/Margin/Layout/ActionZone/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+text = "ADD TO PARTY"
+script = ExtResource("2_action")
+key_name = "Enter"
+
+[node name="BeginButton" type="Button" parent="Screen/Margin/Layout/ActionZone/Actions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PsPrimary"
+text = "BEGIN MISSION"
+script = ExtResource("2_action")
+key_name = "C"
+
+[node name="WeaknessOverlay" type="Control" parent="Screen"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scrim" type="ColorRect" parent="Screen/WeaknessOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.035, 0.055, 0.78)
+
+[node name="CardCenter" type="CenterContainer" parent="Screen/WeaknessOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="Screen/WeaknessOverlay/CardCenter"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_type_variation = &"PsCard"
+
+[node name="CardBox" type="VBoxContainer" parent="Screen/WeaknessOverlay/CardCenter/Card"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="CardHeader" type="PanelContainer" parent="Screen/WeaknessOverlay/CardCenter/Card/CardBox"]
+layout_mode = 2
+theme_type_variation = &"PsCardHeader"
+
+[node name="CardHeaderLabel" type="Label" parent="Screen/WeaknessOverlay/CardCenter/Card/CardBox/CardHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PsHeading"
+text = "WEAKNESS DRAWN"
+text_overrun_behavior = 3
+
+[node name="CardMargin" type="MarginContainer" parent="Screen/WeaknessOverlay/CardCenter/Card/CardBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="CardFields" type="VBoxContainer" parent="Screen/WeaknessOverlay/CardCenter/Card/CardBox/CardMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CardNameLabel" type="Label" parent="Screen/WeaknessOverlay/CardCenter/Card/CardBox/CardMargin/CardFields"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PsBigName"
+autowrap_mode = 3
+
+[node name="CardKindLabel" type="Label" parent="Screen/WeaknessOverlay/CardCenter/Card/CardBox/CardMargin/CardFields"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PsDim"
+
+[node name="CardRequiresLabel" type="Label" parent="Screen/WeaknessOverlay/CardCenter/Card/CardBox/CardMargin/CardFields"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="CardEffectLabel" type="Label" parent="Screen/WeaknessOverlay/CardCenter/Card/CardBox/CardMargin/CardFields"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="CardXpLabel" type="Label" parent="Screen/WeaknessOverlay/CardCenter/Card/CardBox/CardMargin/CardFields"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PsInk"
+
+[node name="CardButtons" type="HBoxContainer" parent="Screen/WeaknessOverlay/CardCenter/Card/CardBox/CardMargin/CardFields"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DiscardButton" type="Button" parent="Screen/WeaknessOverlay/CardCenter/Card/CardBox/CardMargin/CardFields/CardButtons"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "DISCARD"
+script = ExtResource("2_action")
+key_name = "D"
+
+[node name="CardSpacer" type="Control" parent="Screen/WeaknessOverlay/CardCenter/Card/CardBox/CardMargin/CardFields/CardButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="AcceptButton" type="Button" parent="Screen/WeaknessOverlay/CardCenter/Card/CardBox/CardMargin/CardFields/CardButtons"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PsPrimary"
+text = "ACCEPT"
+script = ExtResource("2_action")
+key_name = "A"
