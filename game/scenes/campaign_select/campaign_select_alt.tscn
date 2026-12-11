@@ -169,12 +169,28 @@ theme_override_constants/separation = 6
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="Screen/Layout/TitleBar"]
+[node name="Header" type="VBoxContainer" parent="Screen/Layout/TitleBar"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Screen/Layout/TitleBar/Header"]
 layout_mode = 2
 text = "CHOOSE YOUR CAMPAIGN"
 theme_type_variation = &"Heading"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TagLineLabel" type="Label" parent="Screen/Layout/TitleBar/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.6784314, 0.5411765, 1)
+theme_override_font_sizes/font_size = 14
+text = "TAGLINE"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="Columns" type="HBoxContainer" parent="Screen/Layout"]
 layout_mode = 2

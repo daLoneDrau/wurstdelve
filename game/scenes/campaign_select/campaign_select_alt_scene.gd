@@ -42,6 +42,7 @@ var _board_home: Dictionary = { }
 var _focus_tween: Tween = null
 
 @onready var _choice_list: VBoxContainer = %ChoiceList
+@onready var _tag_line_label: Label = %TagLineLabel
 @onready var _heading: Label = %Heading
 @onready var _briefing_scroll: ScrollContainer = %BriefingScroll
 @onready var _summary: Label = %Summary
@@ -62,6 +63,7 @@ func on_enter() -> void:
 	register_action("Right", "next")
 	register_action("Enter", "begin")
 	register_action("Escape", "back")
+	_tag_line_label.text = TaglineService_auto.next()
 	_load_missions()
 	_show_map()
 	_select(_next_available(-1, 1))
