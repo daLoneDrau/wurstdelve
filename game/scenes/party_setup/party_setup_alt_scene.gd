@@ -27,6 +27,7 @@ extends Scene
 const CAMPAIGN_SELECT_KEY: String = "campaign_select"
 const MAP_KEY: String = "map"
 const MAP_PATH: String = "res://game/scenes/map/map.tscn"
+const ENCOUNTER_KEY: String = "encounter"
 
 const SLOT_COUNT: int = 4
 const DEFAULT_MIN_PARTY: int = 1
@@ -337,7 +338,8 @@ func _weakness_name(id: String) -> String:
 # leaving
 
 ## Creates the party's adventurer entities, with any weaknesses accepted here, and goes on to
-## the Map. Entities from an earlier visit are replaced.
+## the mission's opening encounter, or to the Map when the mission has none. Entities from an
+## earlier visit are replaced.
 func _begin_mission() -> void:
 	if _party.size() < _min_party or _party.size() > _max_party:
 		return
@@ -355,6 +357,15 @@ func _begin_mission() -> void:
 		record["weaknesses"] = weaknesses
 		manager.create_adventurer(record, true)
 	engine.party_ids = _party.duplicate()
+	var mission: Dictionary = engine.dd_assets().get_mission_record(
+			engine.selected_mission_id, false
+	)
+	var opening: String = str(mission.get("opening_encounter", ""))
+	if not opening.is_empty():
+		engine.current_encounter_id = opening
+		engine.encounter_choice_id = ""
+		engine.change_scene(ENCOUNTER_KEY)
+		return
 	if not ResourceLoader.exists(MAP_PATH):
 		push_warning("PartySetupAltScene: the Map is not built yet (%s)" % MAP_PATH)
 		return

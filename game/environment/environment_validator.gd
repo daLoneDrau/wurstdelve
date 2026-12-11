@@ -254,6 +254,12 @@ static func _validate_anchors(
 	return problems
 
 
+## The problems with camera data (empty if valid). For records outside a layout that carry
+## their own camera, such as an encounter's stage.
+static func validate_camera(camera: Variant) -> Array[String]:
+	return _validate_camera(camera)
+
+
 static func _validate_camera(camera: Variant) -> Array[String]:
 	var problems: Array[String] = []
 	if not (camera is Dictionary):

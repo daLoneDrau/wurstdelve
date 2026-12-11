@@ -1,0 +1,438 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/scenes/encounter/encounter_scene.gd" id="1_scene"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/Jersey15-Regular.ttf" id="2_j15"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/Jersey10-Regular.ttf" id="3_j10"]
+[ext_resource type="PackedScene" path="res://game/environment/tile_environment.tscn" id="4_env"]
+
+[sub_resource type="StyleBoxFlat" id="SB_bar"]
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1098, 0.102, 0.1333, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4667, 0.4471, 0.5412, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_stage"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.07843, 0.07059, 0.09804, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4667, 0.4471, 0.5412, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_parchment"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.9098, 0.8275, 0.6353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_card"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.9098, 0.8275, 0.6353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_plate"]
+content_margin_left = 4.0
+content_margin_top = 3.0
+content_margin_right = 4.0
+content_margin_bottom = 3.0
+bg_color = Color(0.4784, 0.1098, 0.1412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.949, 0.7608, 0.1882, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_portrait"]
+bg_color = Color(0.07843, 0.07059, 0.09804, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4667, 0.4471, 0.5412, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_face"]
+bg_color = Color(0.749, 0.6824, 0.5333, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_button"]
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_right = 10.0
+content_margin_bottom = 2.0
+bg_color = Color(0.9098, 0.8275, 0.6353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_button_hover"]
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_right = 10.0
+content_margin_bottom = 2.0
+bg_color = Color(0.9098, 0.8275, 0.6353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.949, 0.7608, 0.1882, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_button_off"]
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_right = 10.0
+content_margin_bottom = 2.0
+bg_color = Color(0.749, 0.6824, 0.5333, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_choice"]
+bg_color = Color(0.4784, 0.1098, 0.1412, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_choice_hover"]
+bg_color = Color(0.5765, 0.1882, 0.2275, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.949, 0.7608, 0.1882, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_hp_back"]
+bg_color = Color(0.1647, 0.102, 0.07843, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[sub_resource type="StyleBoxFlat" id="SB_hp_fill"]
+bg_color = Color(0.5765, 0.1882, 0.2275, 1)
+
+[sub_resource type="StyleBoxEmpty" id="SB_none"]
+
+[sub_resource type="Theme" id="Theme_encounter"]
+default_font = ExtResource("3_j10")
+default_font_size = 16
+Button/colors/font_color = Color(0.1647, 0.102, 0.07843, 1)
+Button/colors/font_hover_color = Color(0.1647, 0.102, 0.07843, 1)
+Button/colors/font_focus_color = Color(0.1647, 0.102, 0.07843, 1)
+Button/colors/font_pressed_color = Color(0.1647, 0.102, 0.07843, 1)
+Button/colors/font_disabled_color = Color(0.3608, 0.3098, 0.2392, 1)
+Button/font_sizes/font_size = 18
+Button/fonts/font = ExtResource("2_j15")
+Button/styles/disabled = SubResource("SB_button_off")
+Button/styles/focus = SubResource("SB_none")
+Button/styles/hover = SubResource("SB_button_hover")
+Button/styles/hover_pressed = SubResource("SB_button_hover")
+Button/styles/normal = SubResource("SB_button")
+Button/styles/pressed = SubResource("SB_button_hover")
+Label/colors/font_color = Color(0.1647, 0.102, 0.07843, 1)
+EncBar/base_type = &"PanelContainer"
+EncBar/styles/panel = SubResource("SB_bar")
+EncChoice/base_type = &"Button"
+EncChoice/styles/disabled = SubResource("SB_choice")
+EncChoice/styles/hover = SubResource("SB_choice_hover")
+EncChoice/styles/hover_pressed = SubResource("SB_choice_hover")
+EncChoice/styles/normal = SubResource("SB_choice")
+EncChoice/styles/pressed = SubResource("SB_choice_hover")
+EncChoiceHint/base_type = &"Label"
+EncChoiceHint/colors/font_color = Color(0.9098, 0.8275, 0.6353, 1)
+EncChoiceName/base_type = &"Label"
+EncChoiceName/colors/font_color = Color(0.9647, 0.9059, 0.7569, 1)
+EncChoiceName/font_sizes/font_size = 20
+EncChoiceName/fonts/font = ExtResource("2_j15")
+EncChoiceOn/base_type = &"Button"
+EncChoiceOn/styles/disabled = SubResource("SB_choice_hover")
+EncChoiceOn/styles/hover = SubResource("SB_choice_hover")
+EncChoiceOn/styles/hover_pressed = SubResource("SB_choice_hover")
+EncChoiceOn/styles/normal = SubResource("SB_choice_hover")
+EncChoiceOn/styles/pressed = SubResource("SB_choice_hover")
+EncDim/base_type = &"Label"
+EncDim/colors/font_color = Color(0.3608, 0.3098, 0.2392, 1)
+EncFace/base_type = &"Label"
+EncFace/colors/font_color = Color(0.3608, 0.3098, 0.2392, 1)
+EncFace/font_sizes/font_size = 20
+EncFace/fonts/font = ExtResource("2_j15")
+EncFace/styles/normal = SubResource("SB_face")
+EncHpBar/base_type = &"ProgressBar"
+EncHpBar/styles/background = SubResource("SB_hp_back")
+EncHpBar/styles/fill = SubResource("SB_hp_fill")
+EncInk/base_type = &"Label"
+EncInk/colors/font_color = Color(0.1647, 0.102, 0.07843, 1)
+EncInk/font_sizes/font_size = 18
+EncInk/fonts/font = ExtResource("2_j15")
+EncNav/base_type = &"Button"
+EncNotice/base_type = &"Label"
+EncNotice/colors/font_color = Color(0.4784, 0.1098, 0.1412, 1)
+EncOnDark/base_type = &"Label"
+EncOnDark/colors/font_color = Color(0.749, 0.6824, 0.5333, 1)
+EncParchment/base_type = &"PanelContainer"
+EncParchment/styles/panel = SubResource("SB_parchment")
+EncPartyCard/base_type = &"PanelContainer"
+EncPartyCard/styles/panel = SubResource("SB_card")
+EncPlate/base_type = &"PanelContainer"
+EncPlate/styles/panel = SubResource("SB_plate")
+EncPlateName/base_type = &"Label"
+EncPlateName/colors/font_color = Color(0.9647, 0.9059, 0.7569, 1)
+EncPlateName/font_sizes/font_size = 18
+EncPlateName/fonts/font = ExtResource("2_j15")
+EncPortrait/base_type = &"PanelContainer"
+EncPortrait/styles/panel = SubResource("SB_portrait")
+EncStage/base_type = &"PanelContainer"
+EncStage/styles/panel = SubResource("SB_stage")
+EncTitle/base_type = &"Label"
+EncTitle/colors/font_color = Color(0.9647, 0.9059, 0.7569, 1)
+EncTitle/font_sizes/font_size = 24
+EncTitle/fonts/font = ExtResource("2_j15")
+
+[sub_resource type="Environment" id="Environment_jail"]
+background_mode = 1
+background_color = Color(0.07, 0.065, 0.085, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.6, 0.78, 1)
+ambient_light_energy = 0.55
+
+[node name="Encounter" type="Node"]
+script = ExtResource("1_scene")
+
+[node name="Screen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_encounter")
+
+[node name="Backdrop" type="ColorRect" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1098, 0.102, 0.1333, 1)
+
+[node name="Margin" type="MarginContainer" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Layout" type="VBoxContainer" parent="Screen/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleBar" type="PanelContainer" parent="Screen/Margin/Layout"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"EncBar"
+
+[node name="BarRow" type="HBoxContainer" parent="Screen/Margin/Layout/TitleBar"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LocationLabel" type="Label" parent="Screen/Margin/Layout/TitleBar/BarRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"EncTitle"
+text = "LOCATION"
+clip_text = true
+
+[node name="NavRow" type="HBoxContainer" parent="Screen/Margin/Layout/TitleBar/BarRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="StageZone" type="PanelContainer" parent="Screen/Margin/Layout"]
+custom_minimum_size = Vector2(0, 232)
+layout_mode = 2
+theme_type_variation = &"EncStage"
+
+[node name="StageView" type="SubViewportContainer" parent="Screen/Margin/Layout/StageZone"]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+
+[node name="StageViewport" type="SubViewport" parent="Screen/Margin/Layout/StageZone/StageView"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(944, 228)
+render_target_update_mode = 4
+
+[node name="StageEnvironment" parent="Screen/Margin/Layout/StageZone/StageView/StageViewport" instance=ExtResource("4_env")]
+unique_name_in_owner = true
+
+[node name="StageWorld" type="WorldEnvironment" parent="Screen/Margin/Layout/StageZone/StageView/StageViewport"]
+unique_name_in_owner = true
+environment = SubResource("Environment_jail")
+
+[node name="StageLight" type="DirectionalLight3D" parent="Screen/Margin/Layout/StageZone/StageView/StageViewport"]
+unique_name_in_owner = true
+transform = Transform3D(0.81915206, 0.4055798, -0.4055798, 0, 0.70710677, 0.70710677, 0.57357645, -0.579228, 0.579228, 0, 0, 0)
+light_energy = 0.6
+
+[node name="StagePlaceholder" type="Label" parent="Screen/Margin/Layout/StageZone"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"EncOnDark"
+text = "NO 3D STAGE YET"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PartyRow" type="HBoxContainer" parent="Screen/Margin/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DialogueRow" type="HBoxContainer" parent="Screen/Margin/Layout"]
+custom_minimum_size = Vector2(0, 192)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SpeakerBox" type="VBoxContainer" parent="Screen/Margin/Layout/DialogueRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PortraitFrame" type="PanelContainer" parent="Screen/Margin/Layout/DialogueRow/SpeakerBox"]
+custom_minimum_size = Vector2(108, 108)
+layout_mode = 2
+theme_type_variation = &"EncPortrait"
+
+[node name="Portrait" type="TextureRect" parent="Screen/Margin/Layout/DialogueRow/SpeakerBox/PortraitFrame"]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="NoPortraitLabel" type="Label" parent="Screen/Margin/Layout/DialogueRow/SpeakerBox/PortraitFrame"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"EncOnDark"
+text = "NO PORTRAIT
+YET"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NamePlate" type="PanelContainer" parent="Screen/Margin/Layout/DialogueRow/SpeakerBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"EncPlate"
+
+[node name="SpeakerNameLabel" type="Label" parent="Screen/Margin/Layout/DialogueRow/SpeakerBox/NamePlate"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"EncPlateName"
+text = "SPEAKER"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TextZone" type="PanelContainer" parent="Screen/Margin/Layout/DialogueRow"]
+custom_minimum_size = Vector2(512, 0)
+layout_mode = 2
+theme_type_variation = &"EncParchment"
+
+[node name="TextScroll" type="ScrollContainer" parent="Screen/Margin/Layout/DialogueRow/TextZone"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="TextColumn" type="VBoxContainer" parent="Screen/Margin/Layout/DialogueRow/TextZone/TextScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="NarrationLabel" type="Label" parent="Screen/Margin/Layout/DialogueRow/TextZone/TextScroll/TextColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"EncDim"
+text = "NARRATION"
+autowrap_mode = 3
+
+[node name="TextRule" type="ColorRect" parent="Screen/Margin/Layout/DialogueRow/TextZone/TextScroll/TextColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.5412, 0.4353, 0.2706, 1)
+
+[node name="LineLabel" type="Label" parent="Screen/Margin/Layout/DialogueRow/TextZone/TextScroll/TextColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SPEECH"
+autowrap_mode = 3
+
+[node name="NoticeLabel" type="Label" parent="Screen/Margin/Layout/DialogueRow/TextZone/TextScroll/TextColumn"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"EncNotice"
+autowrap_mode = 3
+
+[node name="ChoiceZone" type="PanelContainer" parent="Screen/Margin/Layout/DialogueRow"]
+custom_minimum_size = Vector2(316, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"EncBar"
+
+[node name="ChoiceScroll" type="ScrollContainer" parent="Screen/Margin/Layout/DialogueRow/ChoiceZone"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="ChoiceList" type="VBoxContainer" parent="Screen/Margin/Layout/DialogueRow/ChoiceZone/ChoiceScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6

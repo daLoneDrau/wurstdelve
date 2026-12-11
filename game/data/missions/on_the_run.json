@@ -2,6 +2,7 @@
   "id": "on_the_run",
   "name": "On The Run",
   "party_setup_title": "Prisoner Register",
+  "opening_encounter": "on_the_run_jailor",
   "order": 1,
   "tag": "Starter Mission",
   "min_adventurers": 1,

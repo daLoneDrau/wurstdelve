@@ -15,6 +15,14 @@ var selected_mission_id: String = ""
 ## `selected_mission_id`: it moves into run state once that has an owner.
 var party_ids: Array[String] = []
 
+## The encounter the Encounter scene shows ("" until one is started). Party Setup sets it from the
+## mission's `opening_encounter`. Provisional, like `selected_mission_id`.
+var current_encounter_id: String = ""
+
+## The id of the choice the player took in the last encounter ("" if none yet). The scene an
+## outcome leads to reads it. Provisional, like `selected_mission_id`.
+var encounter_choice_id: String = ""
+
 
 func _initialize_systems() -> void:
 	assets = DDAssetsLibrary.new()
@@ -42,7 +50,11 @@ func load_resources() -> void:
 		map_service = MapService.new(dd_assets().get_map_document())
 	var environment_count: int = dd_assets().environments.load_all()
 	print("DDGameEngine: loaded %d environment layout(s)" % environment_count)
-	# after the map: a mission's start Location is checked against it
+	# after the environments: an encounter's stage is checked against them
+	var encounter_count: int = dd_assets().encounters.load_all(dd_assets().environments)
+	print("DDGameEngine: loaded %d encounter record(s)" % encounter_count)
+	# after the map and the encounters: a mission's start Location and opening encounter are
+	# checked against them
 	var mission_count: int = dd_assets().load_mission_records()
 	print("DDGameEngine: loaded %d mission record(s)" % mission_count)
 
@@ -57,6 +69,7 @@ func _start_game() -> void:
 	register_scene("options", "res://game/scenes/options/options.tscn")
 	register_scene("campaign_select", "res://game/scenes/campaign_select/campaign_select_alt.tscn")
 	register_scene("party_setup", "res://game/scenes/party_setup/party_setup_alt.tscn")
+	register_scene("encounter", "res://game/scenes/encounter/encounter.tscn")
 	change_scene("title")
 
 

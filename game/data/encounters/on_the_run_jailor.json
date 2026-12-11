@@ -1,0 +1,47 @@
+{
+  "id": "on_the_run_jailor",
+  "title": "Prison Courtyard",
+  "location": "bruttelburg",
+  "stage": {
+    "layout": "jail_encounter",
+    "party_anchors": ["party_1", "party_2", "party_3", "party_4"],
+    "speaker_anchor": "jailor",
+    "speaker_model": "res://assets/models/jail/pieces/jailor_1x1.tscn",
+    "camera": {
+      "projection": "orthographic",
+      "position": [0.0, 4.11, 17.19],
+      "target": [0.0, 1.2, 3.5],
+      "size": 3.0
+    },
+    "look": {
+      "background": [0.07, 0.065, 0.085],
+      "ambient": [0.62, 0.6, 0.78],
+      "ambient_energy": 0.55,
+      "light_energy": 0.6
+    }
+  },
+  "speaker": {
+    "name": "The Jailor"
+  },
+  "narration": [
+    "Another miserable morning in Imperial custody. Today, however, the jailor seems unusually accommodating."
+  ],
+  "text": [
+    "I have a little task that requires someone expendable. Do it for me, and I'll arrange your release."
+  ],
+  "locked_nav": ["camp"],
+  "choices": [
+    {
+      "id": "accept",
+      "label": "Accept the bargain",
+      "hint": "Perform the Jailor's service.",
+      "outcome": { "scene": "map", "path": "res://game/scenes/map/map.tscn" }
+    },
+    {
+      "id": "fight",
+      "label": "Fight for freedom",
+      "hint": "Reject his terms; escape by force.",
+      "outcome": { "scene": "combat", "path": "res://game/scenes/combat/combat.tscn" }
+    }
+  ]
+}

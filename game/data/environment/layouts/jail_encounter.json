@@ -1,0 +1,113 @@
+{
+  "id": "jail_encounter",
+  "name": "Brüttelburg jail, encounter stage",
+  "kit": "jail",
+  "layers": [
+    {
+      "name": "Floor",
+      "y": -1,
+      "origin": [
+        -11,
+        0
+      ],
+      "legend": {
+        "f": "flagstone",
+        "F": "flagstone_dark",
+        "s": "straw"
+      },
+      "rows": [
+        "FfffFfffFfffFfffFfffFf",
+        "fFfffFfffFfffFfffFfffF",
+        "ffFfffFfffFfffFfffFfff",
+        "fffFfffFfffFfffFfffFff",
+        "FfffFfffFfffFfffsssssf",
+        "fFfffFfffFfffFffsssssF",
+        "ffFfffFfffFfffFfsssssf"
+      ]
+    },
+    {
+      "name": "Wall lower",
+      "y": 0,
+      "origin": [
+        -11,
+        0
+      ],
+      "legend": {
+        "S": "stone",
+        "D": "stone_dark"
+      },
+      "rows": [
+        "SSDSSSSDSSS...SS.SSSDS"
+      ]
+    },
+    {
+      "name": "Wall middle",
+      "y": 1,
+      "origin": [
+        -11,
+        0
+      ],
+      "legend": {
+        "S": "stone",
+        "D": "stone_dark"
+      },
+      "rows": [
+        "SDSSSSDSSSD...SD.SSDSS"
+      ]
+    },
+    {
+      "name": "Wall windows",
+      "y": 2,
+      "origin": [
+        -11,
+        0
+      ],
+      "legend": {
+        "S": "stone",
+        "D": "stone_dark"
+      },
+      "rows": [
+        "SSSSD.SS.SS....SSSDSSS"
+      ]
+    },
+    {
+      "name": "Wall top",
+      "y": 3,
+      "origin": [
+        -11,
+        0
+      ],
+      "legend": {
+        "S": "stone",
+        "D": "stone_dark"
+      },
+      "rows": [
+        "SSSDSSSSDSSSSDSSSSDSSS"
+      ]
+    }
+  ],
+  "pieces": [
+    {"id": "Window1", "piece": "window_bars_1x1", "cell": [-6, 0], "group": "Walls", "y": 2},
+    {"id": "Window2", "piece": "window_bars_1x1", "cell": [-3, 0], "group": "Walls", "y": 2},
+    {"id": "Window3", "piece": "window_bars_1x1", "cell": [3, 0], "group": "Walls", "y": 2},
+    {"id": "IronGate", "piece": "iron_gate_3x1", "cell": [0, 0], "group": "Walls"},
+    {"id": "CellDoor", "piece": "door_1x1", "cell": [5, 0], "group": "Walls"},
+    {"id": "TorchLeft", "piece": "torch_1x1", "cell": [-1, 1], "group": "Props"},
+    {"id": "TorchRight", "piece": "torch_1x1", "cell": [3, 1], "group": "Props"},
+    {"id": "WeaponRack", "piece": "weapon_rack_2x1", "cell": [-10, 1], "group": "Props"},
+    {"id": "Barrel1", "piece": "barrel_1x1", "cell": [-6, 1], "group": "Props"},
+    {"id": "Barrel2", "piece": "barrel_1x1", "cell": [-5, 1], "group": "Props"},
+    {"id": "Crate1", "piece": "crate_1x1", "cell": [-6, 2], "group": "Props"},
+    {"id": "Crate2", "piece": "crate_1x1", "cell": [5, 1], "group": "Props"},
+    {"id": "GuardLeft", "piece": "soldier_1x1", "cell": [0, 2], "group": "People"},
+    {"id": "GuardRight", "piece": "soldier_1x1", "cell": [2, 2], "group": "People"}
+  ],
+  "anchors": [
+    {"id": "party_1", "cell": [-4, 3], "facing": "e"},
+    {"id": "party_2", "cell": [-3, 3], "facing": "e"},
+    {"id": "party_3", "cell": [-2, 3], "facing": "e"},
+    {"id": "party_4", "cell": [-1, 3], "facing": "e"},
+    {"id": "jailor", "cell": [3, 3], "facing": "w"}
+  ],
+  "camera": {"projection": "orthographic", "position": [0.0, 4.11, 17.19], "target": [0.0, 1.2, 3.5], "size": 3.0}
+}

@@ -24,6 +24,10 @@ const MAX_COUNTER: int = 21
 ## The tile kits and environment layouts. Load them with `environments.load_all()`.
 var environments: EnvironmentRecords = EnvironmentRecords.new()
 
+## The story encounters. Load them with `encounters.load_all(environments)`, after the
+## environments.
+var encounters: EncounterRecords = EncounterRecords.new()
+
 ## adventurer id -> authored record (parsed JSON; numbers are floats, so convert with int())
 var _adventurer_records: Dictionary[String, Dictionary] = {}
 
@@ -729,6 +733,11 @@ func _validate_mission_record(record: Dictionary) -> Array[String]:
 		if not (start is String) or not _is_map_location(start):
 			problems.append("'start' must be the id of a map Location")
 
+	if record.has("opening_encounter"):
+		var opening: Variant = record["opening_encounter"]
+		if not (opening is String) or not encounters.has_record(opening):
+			problems.append("'opening_encounter' must be the id of a loaded encounter")
+
 	if record.has("diorama"):
 		var diorama: Variant = record["diorama"]
 		if not (diorama is String) or not ResourceLoader.exists(diorama):
@@ -759,6 +768,7 @@ func clear_all() -> void:
 	_mission_records.clear()
 	_map_document = {}
 	environments.clear()
+	encounters.clear()
 
 
 func get_loaded_asset_counts() -> Dictionary:
@@ -767,6 +777,7 @@ func get_loaded_asset_counts() -> Dictionary:
 	counts["item_records"] = _item_records.size()
 	counts["mission_records"] = _mission_records.size()
 	counts["environment_layouts"] = environments.layout_count()
+	counts["encounter_records"] = encounters.record_count()
 	counts["map_spaces"] = (
 		(_map_document["locations"] as Array).size() + (_map_document["connectors"] as Array).size()
 		if has_map_records() else 0

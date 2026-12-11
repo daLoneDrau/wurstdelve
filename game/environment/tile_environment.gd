@@ -193,6 +193,16 @@ func _build_camera() -> void:
 	var data: Dictionary = _layout.get("camera", { })
 	if not create_camera or data.is_empty():
 		return
+	apply_camera(data)
+
+
+## Builds a camera from camera data (the shape a layout's `camera` has, see EnvironmentValidator)
+## and makes it current, replacing the layout's own camera. A scene uses this to frame the same
+## layout differently, with the camera data kept in the scene's own record.
+func apply_camera(data: Dictionary) -> void:
+	if _camera != null:
+		_camera.free()
+		_camera = null
 	_camera = Camera3D.new()
 	_camera.name = "EnvironmentCamera"
 	if str(data.get("projection", "orthographic")) == "orthographic":
